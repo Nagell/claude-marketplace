@@ -1,0 +1,4 @@
+#!/bin/sh
+# Optional local check: git config core.hooksPath .githooks
+# Needs Node.js; the first run downloads commitlint into the npx cache.
+exec npx --yes -p @commitlint/cli@21 -p @commitlint/config-conventional@21 commitlint --edit "$1"
