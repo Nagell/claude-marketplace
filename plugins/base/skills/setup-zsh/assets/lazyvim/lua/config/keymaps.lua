@@ -56,6 +56,22 @@ map("n", "<C-z>", "u", { desc = "Undo (Windows)" })
 map("i", "<C-z>", "<C-o>u", { desc = "Undo (Windows)" })
 map("n", "<C-y>", "<C-r>", { desc = "Redo (Windows)" })
 map("i", "<C-y>", "<C-o><C-r>", { desc = "Redo (Windows)" })
+-- Tab / Shift+Tab indent or dedent a selection and keep it selected, in the mode it was in.
+-- Snippet placeholders are Select-mode selections too, so inside a snippet they still jump.
+for _, keys in ipairs({ { "<Tab>", ">", 1 }, { "<S-Tab>", "<", -1 } }) do
+  map("x", keys[1], keys[2] .. "gv", { desc = "Indent selection (VS Code)" })
+  map("s", keys[1], function()
+    if vim.snippet.active({ direction = keys[3] }) then return vim.snippet.jump(keys[3]) end
+    vim.api.nvim_feedkeys(vim.keycode("<C-g>" .. keys[2] .. "gv<C-g>"), "n", false)
+  end, { desc = "Indent selection / snippet jump (VS Code)" })
+end
+map("i", "<S-Tab>", "<C-d>", { desc = "Dedent line (VS Code)" })
+-- Ctrl+Backspace / Ctrl+Delete delete a word without touching the clipboard. Windows Terminal
+-- sends Ctrl+Backspace as Ctrl+H (plain Backspace is a different byte, so it is unaffected).
+for _, key in ipairs({ "<C-BS>", "<C-h>" }) do
+  map("i", key, "<C-w>", { desc = "Delete word left (Windows)" })
+end
+map("i", "<C-Del>", '<C-o>"_dw', { desc = "Delete word right (Windows)" })
 -- Ctrl+Left/Right jump by word without selecting. Ghostty sends them as Esc b / Esc f
 -- (Alt+B/F), other terminals as <C-Left>/<C-Right>; in a selection the jump ends it.
 for _, keys in ipairs({ { "<C-Left>", "<M-b>", "b" }, { "<C-Right>", "<M-f>", "w" } }) do
