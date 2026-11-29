@@ -1,0 +1,26 @@
+name: Commitlint
+
+# Release Please reads every commit that lands on main (PRs are merged with
+# merge commits), so each commit in a PR must be a conventional commit.
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  commitlint:
+    name: commitlint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Checks every commit in the PR against commitlint.config.mjs
+      - name: Lint commit messages
+        uses: wagoid/commitlint-github-action@v6
