@@ -154,6 +154,8 @@ This repository uses [Release Please](https://github.com/googleapis/release-plea
 | `fix:`                         | Patch (0.1.0 → 0.1.1) | `fix: correct regex in guard` |
 | `feat!:` or `BREAKING CHANGE:` | Major (0.1.0 → 1.0.0) | `feat!: redesign hook API`    |
 
+Every commit in a PR must be a [Conventional Commit](https://www.conventionalcommits.org/), because PRs land as merge commits and each branch commit reaches `main`. Release Please silently skips a commit it can't parse (like `wip`), so that change never gets released. The `commitlint` check runs on every PR against [`commitlint.config.mjs`](commitlint.config.mjs). To catch a bad message before you push, turn on the local hook (needs Node.js) with `git config core.hooksPath .githooks`.
+
 ### Files updated automatically
 
 - `plugins/<name>/.claude-plugin/plugin.json` - plugin version
