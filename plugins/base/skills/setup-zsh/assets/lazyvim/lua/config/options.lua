@@ -6,6 +6,8 @@
 -- selection, and typing replaces it (Select mode instead of Visual mode).
 vim.opt.keymodel = { "startsel", "stopsel" }
 vim.opt.selectmode = { "key" }
+-- Left/Right (and h/l's arrow cousins in Insert/Replace mode) wrap to the previous/next line.
+vim.opt.whichwrap:append("<,>,[,]")
 
 -- WSL: with no clipboard tool installed Neovim falls back to OSC 52, but Windows Terminal
 -- ignores OSC 52 read requests, so paste returned Neovim's own last yank instead of the

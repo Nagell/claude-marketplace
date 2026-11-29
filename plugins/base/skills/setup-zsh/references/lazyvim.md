@@ -158,7 +158,7 @@ The transparent background only shows through if the terminal itself is transluc
 | `~/.config/nvim/lua/plugins/colorscheme.lua` | `assets/lazyvim/lua/plugins/colorscheme.lua` | Catppuccin Mocha, transparent; One Dark themes for previewing |
 | `~/.config/nvim/lua/plugins/explorer.lua` | `assets/lazyvim/lua/plugins/explorer.lua` | Tree shows all files; finder includes dotfiles |
 | `~/.config/nvim/lua/plugins/markdownlint.lua` | `assets/lazyvim/lua/plugins/markdownlint.lua` | Passes `--config ~/.markdownlint-cli2.yaml` to lint and format |
-| `~/.config/nvim/lua/plugins/blink.lua` | `assets/lazyvim/lua/plugins/blink.lua` | Drops blink.cmp's `Ctrl+Y` accept so `Ctrl+Y` redoes in Insert mode |
+| `~/.config/nvim/lua/plugins/blink.lua` | `assets/lazyvim/lua/plugins/blink.lua` | Drops blink.cmp's `Ctrl+Y` accept so `Ctrl+Y` redoes in Insert mode; `Up`/`Down` pick from the command-line completion menu |
 | `~/.markdownlint-cli2.yaml` | `assets/lazyvim/markdownlint-cli2.yaml` | Line length 120, inline HTML allowed |
 | `~/.local/share/nvim/lazy/` | `Lazy! restore` | Plugins |
 | `~/.local/share/nvim/mason/` | Mason | Language servers, linters, formatters |
@@ -173,6 +173,9 @@ The transparent background only shows through if the terminal itself is transluc
 | `Ctrl+P` | Find file | Same picker as `<Space><Space>` |
 | `Ctrl+B` | Toggle file tree | Mapped to `<Space>e`, so it follows whichever explorer LazyVim uses |
 | `Ctrl+S` | Save | LazyVim default, not added by this skill |
+| `Tab` / `Shift+Tab` (selection) | Indent / dedent, keeping the selection; inside a snippet they still jump between placeholders | — |
+| `Shift+Tab` (Insert) | Dedent the line | — |
+| `Up` / `Down` (command line) | Move through the completion menu while it is open, otherwise the command history | — |
 | `Ctrl+/` | Toggle comment | Replaces LazyVim's `Ctrl+/` terminal toggle; use `<Space>ft`. Also bound to `Ctrl+_`, which many terminals send for `Ctrl+/` |
 
 ## Windows-style editing
@@ -184,6 +187,8 @@ replaces the selected text. `keymaps.lua` adds the clipboard and undo keys on to
 | Key | Action | Replaces Vim's |
 | --- | --- | --- |
 | `Shift`(+`Ctrl`)+arrows, `Shift+Home/End` | Select | Shift+arrow word/page motions |
+| `Left` / `Right` at a line edge | Wrap to the previous / next line (`whichwrap`) | — |
+| `Ctrl+Backspace` / `Ctrl+Delete` (Insert) | Delete the word left / right without touching the clipboard. Also bound to `Ctrl+H`, which Windows Terminal sends for `Ctrl+Backspace` | `Ctrl+H` backspace |
 | `Ctrl+Left/Right` (also `Alt+B/F`, which Ghostty sends for them) | Jump by word, ending any selection | — |
 | `Ctrl+C` (selection) | Copy to the system clipboard; the selection and mode stay, so a selection made from Insert mode returns there | — |
 | `Ctrl+X` (selection) | Cut to the system clipboard | `Ctrl+X` decrement number |
