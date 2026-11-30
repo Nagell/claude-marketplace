@@ -73,6 +73,11 @@ The base plugin's safety-guards hook enforces this, deliberately strictly.
 - Report anything you leave behind on purpose, with its path.
 - `/base:cleanup` is the safety net: it finds merged branches, worktrees and stale scratch folders that were left behind.
 
+## Sub-agents
+
+- A sub-agent that collects findings or will run more than a few minutes writes them to a file as it goes: every couple of findings or every few minutes, not only in its final report. A crash or usage limit must not lose the work.
+- The parent names that file in the prompt, inside the project (for example next to the OpenSpec change it feeds), never in a temp folder. When the parent no longer needs it, the parent deletes it or moves what's worth keeping into OpenSpec (design, references).
+
 ## Code Style
 
 - Simple, direct, boring solutions; no over-engineering.
