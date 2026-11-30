@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.8.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.7.0...base-v2.8.0) (2026-11-30)
+
+
+### Features
+
+* **setup-zsh:** add more VS Code-style keys to LazyVim ([29763e7](https://github.com/Nagell/claude-marketplace/commit/29763e7f066112afc698dc5a0a7c92c967578411))
+
+
+### Documentation
+
+* **base:** fold review and usage details in the README ([26292d0](https://github.com/Nagell/claude-marketplace/commit/26292d047e3707e76aba4d622e2115dab21b053c))
+* **base:** fold review and usage details in the README ([23de754](https://github.com/Nagell/claude-marketplace/commit/23de7548eb3ebe5dafa99d53bf6803de8eda916c))
+* **base:** make sub-agents write findings to disk as they go ([ff95c9e](https://github.com/Nagell/claude-marketplace/commit/ff95c9e98e99be2b7dc51ea2c3a60b39aaa58cb2))
+
 ## [2.7.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.6.0...base-v2.7.0) (2026-11-27)
 
 
