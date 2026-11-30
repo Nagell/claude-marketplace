@@ -23,11 +23,8 @@ Foundational Claude Code configuration with safety guardrails, auto-formatting a
     <li>
       <a href="#reviewing-mrs-and-prs">Reviewing MRs and PRs</a>
       <ul>
-        <li><a href="#what-a-run-does">What a run does</a></li>
+        <li><a href="#run-history">Run history</a></li>
         <li><a href="#project-rules">Project rules</a></li>
-        <li><a href="#platforms">Platforms</a></li>
-        <li><a href="#optional-companions">Optional companions</a></li>
-        <li><a href="#tests">Tests</a></li>
         <li><a href="#answering-a-review">Answering a review</a></li>
       </ul>
     </li>
@@ -132,9 +129,10 @@ Pass an MR or PR URL, or `!iid` inside the repo.
 | `--keep-worktrees`         | Keep the review worktrees the run created                                               |
 | `--max-parallel N`         | At most N review agents at once (default 12)                                            |
 
-Finish mode is offered on a re-review where only a couple of mediums and some lows remain: every remaining finding goes into one non-blocking comment plus an approval. Like everything else, it is posted only after you accept it.
+Finish mode is offered on a re-review where only a couple of mediums and some lows remain: every remaining finding goes into one non-blocking comment plus an approval, posted only after you accept it.
 
-### What a run does
+<details>
+<summary><b>What a run does</b></summary>
 
 1. Asks which engine (Claude, Codex or both) and what effort to use. When the repo's rules name a paired repo, it also asks whether to review the paired MR in full or only the boundary between the two; when the repo has no rules file, it offers to create one. The effort sets the Opus roles and the Codex `--effort`.
 2. Checks the MR out at its head in a `reviews` worktree, and diffs against the MR's own merge base rather than `main`.
@@ -147,11 +145,16 @@ Finish mode is offered on a re-review where only a couple of mediums and some lo
 9. Shows every draft and thread action in plain English for acceptance, then posts them as one review: drafts first, then one submit with a verdict.
 10. Deletes its temp folders, asks before deleting any new untracked file in your checkout and removes the review worktrees it created.
 
+</details>
+
 ### Run history
 
-Each run keeps `run.json` (which agent ran on what, which findings survived and who found them first) and every agent report in a folder of its own: `~/.local/share/review-runs/<project>/<session>/<run>/`, or `$XDG_DATA_HOME/review-runs/...` when that is set to an absolute path. `<run>` is the UTC start time, the platform and the MR number, for example `20261126T101540Z-gitlab-19660`. `/base:usage` reads these folders to show what each review agent added.
+Every run keeps `run.json` (which agent ran on what, which findings survived and who found them first) and every agent report in its own folder, `~/.local/share/review-runs/<project>/<session>/<run>/`. `/base:usage` reads them to show what each review agent added. Nothing deletes them, so delete old runs by hand; the reports quote code from the repos you reviewed.
 
-Nothing deletes them: not the review, not `/base:cleanup`, not Claude Code's transcript cleanup. Delete old runs by hand. The reports quote code from the repos you reviewed.
+<details>
+<summary><b>Folder name, permissions and XDG</b></summary>
+
+`<run>` is the UTC start time, the platform and the MR number, for example `20261126T101540Z-gitlab-19660`. With `XDG_DATA_HOME` set to an absolute path, the root is `$XDG_DATA_HOME/review-runs/` instead. Not the review, not `/base:cleanup` and not Claude Code's transcript cleanup touch these folders.
 
 The run writes there with the Write tool. In bypass mode that needs nothing. In other permission modes, allow it once in your settings, or Claude Code asks before writing there, and the review stops if you decline the first write:
 
@@ -159,38 +162,36 @@ The run writes there with the Write tool. In bypass mode that needs nothing. In 
 { "permissions": { "allow": ["Edit(//Users/<you>/.local/share/review-runs/**)"] } }
 ```
 
-On Linux the path starts with `//home/<you>/`. With `XDG_DATA_HOME` set, the rule uses that path instead: `XDG_DATA_HOME=/home/me/.data` needs `Edit(//home/me/.data/review-runs/**)`. File-write rules are `Edit(...)` rules; Claude Code warns that a `Write(...)` rule is not matched. A folder under `~/.claude/` would not work here: outside bypass mode Claude Code asks before every write there (and refuses it in `-p` runs), and an allow rule does not change that.
+On Linux the path starts with `//home/<you>/`. With `XDG_DATA_HOME=/home/me/.data` the rule is `Edit(//home/me/.data/review-runs/**)`. File-write rules are `Edit(...)` rules; Claude Code warns that a `Write(...)` rule is not matched. A folder under `~/.claude/` would not work: outside bypass mode Claude Code asks before every write there (and refuses it in `-p` runs), and an allow rule does not change that.
+
+</details>
 
 ### Project rules
 
-Anything specific to one repo or product lives outside the skill, in `~/.claude/review-rules/`:
+Anything specific to one repo or product lives outside the skill, in `~/.claude/review-rules/` (or `REVIEW_RULES_DIR`). The review looks for:
 
-- `~/.claude/review-rules/<repo>.md` applies to the repo whose `origin` URL ends in `<repo>`. The name comes from the remote, so worktrees resolve the same as the main checkout.
-- If there is no file with that name, the first `*.md` whose frontmatter lists the repo under `applies-to:` is used:
+1. `<repo>.md`, where `<repo>` is the end of the `origin` URL, so a worktree resolves the same as its main checkout.
+2. Failing that, the first `*.md` that lists the repo under `applies-to:` in its frontmatter. That is how one file serves both halves of a paired change, such as a frontend and its backend:
 
-  ```yaml
-  ---
-  applies-to: [shop-api, shop-web]
-  ---
-  ```
+   ```yaml
+   ---
+   applies-to: [shop-api, shop-web]
+   ---
+   ```
 
-A rules file can name:
+3. Failing both, the review goes on without rules and offers to create a file from the template. **Create** fills in the repo, checkout and project id (`-` for anything it can't find out), shows you the file, asks about a paired repo and anything else to add, then reviews with it. **Not for this repo** writes the repo into `.declined` in the rules folder, so you are not asked again; delete its line there to get the offer back.
 
-- the checkout and project id
-- a paired repo and its pairing rule
-- size excludes
-- extra lenses with trigger paths
-- the checkout refuters read product rules from
-- the browser skill
-- the repo's own review material
-- examples of product consequences
-- machine notes
+<details>
+<summary><b>What a rules file can hold</b></summary>
 
-The template `skills/review-mr/references/rules-template.md` has every section with a comment on what it does; all of them are optional. The paired-repo section (`## Counterpart`) is commented out, since it switches on the question about a paired MR. The worktree base defaults to `<checkout>.worktrees/`.
+The checkout and project id, a paired repo and its pairing rule, size excludes, extra lenses with trigger paths, the checkout refuters read product rules from, the browser skill, the repo's own review material, examples of product consequences and machine notes.
 
-When a repo has no rules file, the review shows a framed notice with the exact path it looked for, and the first review offers to create one from the template. On **Create**, it fills in the repo, checkout and project id (`-` for anything it can't find out), shows you the file, asks whether the repo has a paired repo and whether to add anything, then reviews with it. On **Not for this repo**, the repo goes into `.declined` in the rules folder, so you are not asked again; delete its line there to get the offer back. The rules folder is `~/.claude/review-rules/`, or `REVIEW_RULES_DIR` when that is set.
+The template `skills/review-mr/references/rules-template.md` has every section with a comment on what it does, and all of them are optional. The paired-repo section (`## Counterpart`) is commented out, since it switches on the question about a paired MR. The worktree base defaults to `<checkout>.worktrees/`.
 
-### Platforms
+</details>
+
+<details>
+<summary><b>Platforms, companions and tests</b></summary>
 
 | Platform | Client                       | CLI    | Notes                                                                         |
 | -------- | ---------------------------- | ------ | ----------------------------------------------------------------------------- |
@@ -199,21 +200,19 @@ When a repo has no rules file, the review shows a framed notice with the exact p
 
 The platform is detected from the MR URL, or from the remote URL when you pass `!iid`. Both clients have the same subcommands. `skills/review-mr/platforms/` describes where the two platforms differ.
 
-### Optional companions
-
 | Skill or plugin                    | Used for                                                                                                 |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `browser` or `<plugin>:browser`    | In-browser checks by the refuters (`extras` ships one); without one, refuters check code only and say so |
 | `writing-style-guide`, `humanizer` | Comment prose; both ship in this plugin                                                                  |
 | Codex plugin (`openai-codex`)      | The Codex engine                                                                                         |
 
-### Tests
-
 ```bash
 cd plugins/base/skills/review-mr && python3 -m pytest tests
 # without pytest installed:
 cd plugins/base/skills/review-mr && uvx pytest tests
 ```
+
+</details>
 
 ### Answering a review
 
@@ -225,18 +224,34 @@ cd plugins/base/skills/review-mr && uvx pytest tests
 
 ## Usage report
 
-`/base:usage` reads the transcripts Claude Code already keeps in `~/.claude/projects/` (or under `CLAUDE_CONFIG_DIR` when you set it) and prices them, on demand: no hook, no background job, nothing stored. It groups requests into skill runs and their agents, counts each API response once (one response is written as several lines, and a resumed session copies its parent's history) and applies Haiku 5.5's higher tier above 100k prompt tokens. The `report` mode ranks skills by spend over the last 30 days (top 5), shows trends per run, role, model and effort, reads the last 5 runs and the outliers, and names agent roles to drop or to strengthen. It changes nothing without your yes, and it never applies a recommendation: that goes through an OpenSpec change and a benchmark.
+`/base:usage` prices the transcripts Claude Code already keeps in `~/.claude/projects/`, on demand: no hook, no background job, nothing stored. Costs are **estimates** at API prices, not your plan usage. It changes nothing without your yes and never applies a recommendation itself; that goes through an OpenSpec change and a benchmark.
 
-The `models` mode (pick `models` at the mode question) tells you which model and effort to use per task. It shows the model, effort and cost per run of your top skills, checks the price table against Anthropic's pricing page and the `claude-api` skill (changed prices go to `~/.claude/usage/prices.json` on your yes), and reads Artificial Analysis and the Terminal-Bench leaderboard (sources and their verified dates are in `skills/usage/sources.json`; raw fetches land in `~/.claude/model-bench/external/`). Other vendors' models appear only as reference points. Then it benchmarks only the new models on the review case in `skills/usage/references/bench/review-hooks-browser/` (a 2,905-line snapshot with 14 known bugs from later fix commits), at most 2 efforts each, ranks by cost per caught bug and wall time, and ends in a `## Models` list that it writes, on your yes, to `~/.claude/CLAUDE.md`, `plugins/base/CLAUDE.md` and review-mr's fallback role table.
+- **`report`** ranks skills by spend over the last 30 days, shows trends per run, role, model and effort, and names agent roles to drop or to strengthen.
+- **`models`** says which model and effort to use per task: it checks prices, reads Artificial Analysis, benchmarks only new models on a stored review case and proposes a `## Models` list.
 
-- **Artificial Analysis key:** set `AA_API_KEY` to a free key (free sign-up, key from https://artificialanalysis.ai/data-api) for scores and cost to run per model and effort. Without it the mode asks for one, uses a pasted key for that run only, and otherwise reads the public page, which lists fewer efforts.
-- **Benchmark cost:** each benchmark run is a full review on the snapshot with `claude -p`, about $8, or $12 with the Opus refuter (run I, an older setup), and it counts against your subscription's 5-hour window. The mode shows the plan and an estimate per run first, asks for a cost cap, and stops before a run that would pass it; every call also gets `--max-budget-usd`. Results are stored in the case's `results.json` and `RESULTS.md` in a repo checkout of this marketplace, so run the benchmark from one and commit the results.
+<details>
+<summary><b>How the report counts</b></summary>
 
-Costs are **estimates** at API prices, not your plan usage. Only assistant lines are priced; side calls and the compaction request have none, so totals run low (0.87 to 1.00 of Claude Code's own figure in the sessions checked). Fast mode (`/fast`) is priced at twice the standard rate; US-only inference and web search at standard rates, and a model missing from the price table counts as $0, which the report flags per skill.
+It groups requests into skill runs and their agents, counts each API response once (one response is written as several lines, and a resumed session copies its parent's history) and applies Haiku 5.5's higher tier above 100k prompt tokens. It reads the last 5 runs and the outliers of the top 5 skills. `CLAUDE_CONFIG_DIR` moves the transcript folder.
 
-- **Review runs:** for `review-mr`, the report labels agents by role and slice and counts surviving findings per role from the `run.json` in each run's folder (see [Run history](#run-history)). Runs from before those folders fall back to the session scratchpad (`/tmp/claude-<uid>/...`), which keeps only the latest review's `run.json` until a reboot or `/base:cleanup`; runs with neither keep the generic labels.
-- **Prices:** a seed table ships in `skills/usage/prices.json`. A file at `~/.claude/usage/prices.json` with the same shape overrides it per model id, so it may list only the models you want to change. An entry replaces that model's prices; when it leaves out Haiku 5.5's `long_prompt` tier, the seed's tier is kept and the report says so. An invalid file is reported and the seed is used.
-- **Retention:** Claude Code deletes transcripts after `cleanupPeriodDays` (30 when unset). When it is under 180, the skill shows the average transcript size per day with writes and the estimate at 180 days, and offers to set 180; it writes `~/.claude/settings.json` only after you agree, keeping every other key. A value from managed (organisation) or project settings wins over yours, so the skill then only says where it comes from and offers nothing.
+Only assistant lines are priced; side calls and the compaction request have none, so totals run low (0.87 to 1.00 of Claude Code's own figure in the sessions checked). Fast mode (`/fast`) is priced at twice the standard rate, US-only inference and web search at standard rates, and a model missing from the price table counts as $0, which the report flags per skill.
+
+- **Review runs:** for `review-mr`, agents are labelled by role and slice and surviving findings are counted per role from each run's `run.json` (see [Run history](#run-history)). Older runs fall back to the session scratchpad, which keeps only the latest review's file until a reboot; runs with neither keep generic labels.
+- **Prices:** a seed table ships in `skills/usage/prices.json`. A file at `~/.claude/usage/prices.json` with the same shape overrides it per model id. An entry replaces that model's prices; when it leaves out Haiku 5.5's `long_prompt` tier, the seed's tier is kept and the report says so. An invalid file is reported and the seed is used.
+- **Retention:** Claude Code deletes transcripts after `cleanupPeriodDays` (30 when unset). Under 180, the skill shows the size per active day and the estimate at 180 days, and offers to set 180 in `~/.claude/settings.json`. A managed or project setting wins, so the skill then only says where it comes from.
+
+</details>
+
+<details>
+<summary><b>Models mode: sources, key and benchmark</b></summary>
+
+It shows the model, effort and cost per run of your top skills and checks the price table against Anthropic's pricing page and the `claude-api` skill; changed prices go to `~/.claude/usage/prices.json` on your yes. It reads Artificial Analysis and the Terminal-Bench leaderboard (sources and their verified dates in `skills/usage/sources.json`, raw fetches in `~/.claude/model-bench/external/`). Other vendors' models are reference points only. The `## Models` list goes, on your yes, to `~/.claude/CLAUDE.md`, `plugins/base/CLAUDE.md` and review-mr's fallback role table.
+
+- **Artificial Analysis key:** a free key (free sign-up at https://artificialanalysis.ai/data-api) adds scores and cost to run per model and effort. Put it in `~/.claude/usage/aa-api-key` from your own terminal (`umask 077` first), or set `AA_API_KEY`. Never paste it into a session: it would end up in the transcript. Without a key the mode reads the public page, which lists fewer efforts.
+- **Benchmark case:** `skills/usage/references/bench/review-hooks-browser/` is a frozen 2,905-line snapshot with 14 known bugs from later fix commits, kept on purpose. The answer key, the scoring brief and the results live next to it.
+- **Benchmark cost:** each run is a full review of the snapshot with `claude -p`, about $11 for the slices and the Opus refuter plus about $1 for scoring (baseline run M), and it counts against your 5-hour window. The mode shows an estimate per run, asks for a cap and stops before a run that would pass it; an interrupted run can resume instead of starting over. Results go to the case's `results.json` and `RESULTS.md` in a repo checkout of this marketplace, so run it from one and commit them.
+
+</details>
 
 Tests, stdlib only:
 
