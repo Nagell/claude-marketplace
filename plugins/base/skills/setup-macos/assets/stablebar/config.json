@@ -1,0 +1,338 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.20.0/stablebar.schema.json",
+  "theme": {
+    "id": "dot"
+  },
+  "bar": {
+    "offset": 7,
+    "glass": {
+      "enabled": false,
+      "transparency": 0.88
+    },
+    "height": 36,
+    "inset": 10
+  },
+  "widgets": [
+    {
+      "id": "flashspace-1",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 1",
+      "onClick": "flashspace workspace --name 1",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-2",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 2",
+      "onClick": "flashspace workspace --name 2",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-3",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 3",
+      "onClick": "flashspace workspace --name 3",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-4",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 4",
+      "onClick": "flashspace workspace --name 4",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-5",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 5",
+      "onClick": "flashspace workspace --name 5",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-6",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 6",
+      "onClick": "flashspace workspace --name 6",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-7",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 7",
+      "onClick": "flashspace workspace --name 7",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-8",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 8",
+      "onClick": "flashspace workspace --name 8",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "flashspace-9",
+      "type": "script",
+      "position": "left",
+      "interval": 3,
+      "command": "python3 \"$HOME/.config/stablebar/scripts/flashspace-workspace.py\" 9",
+      "onClick": "flashspace workspace --name 9",
+      "style": {
+        "fontName": "JetBrainsMono Nerd Font",
+        "fontSize": 12,
+        "paddingHorizontal": 8,
+        "foreground": "#ffffff",
+        "height": 28,
+        "cornerRadius": 6,
+        "fontWeight": "medium"
+      },
+      "group": "flashspace"
+    },
+    {
+      "id": "apple",
+      "type": "appleMenu",
+      "position": "left"
+    },
+    {
+      "id": "app-menu",
+      "type": "appMenu",
+      "position": "left",
+      "expandOnHover": true
+    },
+    {
+      "details": true,
+      "id": "widget-18a37f36",
+      "position": "right",
+      "style": {
+        "states": {
+          "critical": {
+            "accent": "@token.critical",
+            "foreground": "@token.critical"
+          },
+          "warning": {
+            "accent": "@token.warning",
+            "foreground": "@token.warning"
+          }
+        }
+      },
+      "type": "system",
+      "display": "all",
+      "layout": {
+        "children": [
+          {
+            "source": "icon",
+            "type": "symbol"
+          },
+          {
+            "field": "text",
+            "type": "field"
+          },
+          {
+            "name": "memorychip",
+            "type": "symbol"
+          },
+          {
+            "children": [
+              {
+                "field": "memory",
+                "type": "field"
+              },
+              {
+                "text": "%",
+                "type": "text"
+              }
+            ],
+            "style": {
+              "spacing": 0
+            },
+            "type": "row"
+          }
+        ],
+        "type": "row"
+      },
+      "group": "system-status"
+    },
+    {
+      "details": true,
+      "id": "widget-c75d7bdb",
+      "position": "right",
+      "type": "battery",
+      "display": "all",
+      "group": "system-status"
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true,
+      "group": "programs"
+    },
+    {
+      "id": "menu-bar-items",
+      "type": "menuBarItems",
+      "position": "right",
+      "group": "programs"
+    },
+    {
+      "id": "quick-toggles",
+      "type": "quickToggles",
+      "position": "right",
+      "tiles": [
+        "wifi",
+        "bluetooth",
+        "keepAwake",
+        "brightness",
+        "darkMode",
+        "nightShift",
+        "trueTone",
+        "mirror",
+        "desktopIcons",
+        "dockAutohide",
+        "lockScreen",
+        "screenshot",
+        "colorPicker",
+        "cameraMirror",
+        "emptyTrash",
+        "ejectDisks"
+      ],
+      "group": "programs"
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "format": "EEE MMM d  HH:mm",
+      "details": true
+    }
+  ],
+  "groupDefaults": {
+    "background": "#1f1f2880",
+    "borderColor": "#c0a36e30",
+    "borderWidth": 1,
+    "cornerRadius": 14,
+    "paddingHorizontal": 4,
+    "spacing": 2
+  },
+  "tokens": {
+    "surfaceRaised": "#ffffff20"
+  },
+  "defaults": {
+    "states": {
+      "hover": {
+        "background": "#00000000",
+        "shadowColor": "#00000000"
+      }
+    },
+    "fontName": "system"
+  },
+  "popupDefaults": {
+    "cornerRadius": 10
+  },
+  "providers": {
+    "system": {
+      "interval": 2,
+      "processes": 5,
+      "type": "system"
+    },
+    "calendar": {
+      "calendars": null,
+      "type": "calendar"
+    }
+  },
+  "groups": {
+    "flashspace": {
+      "style": {
+        "cornerRadius": 14
+      }
+    },
+    "system-status": {},
+    "programs": {}
+  }
+}
