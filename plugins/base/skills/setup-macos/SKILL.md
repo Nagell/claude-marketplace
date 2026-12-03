@@ -490,8 +490,7 @@ for n in 1 2 3 4 5 6 7 8 9; do printf '%s: ' "$n"; flashspace list-apps "$n" | p
 
 StableBar displays the FlashSpace workspaces through script widgets; its built-in workspace
 source does not support FlashSpace. The Dot theme uses translucent capsules and the system font;
-workspaces use a Nerd Font for app icons. Sound sits with the menu-bar items and quick toggles;
-system stats and battery sit together. The configured bar is 36 points high with a 7-point offset.
+workspaces use a Nerd Font for app icons. Sound, battery, quick toggles and clock sit together; system stats have their own group. The configured bar is 36 points high with a 7-point offset.
 
 Install StableBar and the font:
 
@@ -535,8 +534,13 @@ StableBar's built-in AeroSpace/macOS Spaces selector. The default icon is used f
 
 Open StableBar, allow Accessibility access and enable launch at login. Configure the optional
 AI Usage package in Settings → Store, review its permissions, and add it before system stats in
-the `system-status` group. In its settings choose **What's used**. Configure its data sources and
-credentials through the package's own setup; do not copy credentials from another machine.
+a separate `agent-usage` group. In its settings choose **What's used** and set Codex to **Off**.
+Configure its data sources and credentials through the package's own setup; do not copy credentials
+from another machine. To make its provider colors white, inspect the installed package's `usage.sh`
+for the provider color definitions, copy the script to `~/.config/stablebar/scripts/ai-usage-white.sh`,
+replace only the provider colors with `FFFFFF`, and set the `ai-usage` widget's `command` override
+to the copied script. Preserve the package's environment and ensure the copy is executable. Validate
+and confirm the widget still renders; repeat this customization after updating the package.
 
 If replacing an existing SketchyBar, leave its configuration in place and stop its service only
 after StableBar is visible and the buttons work. To roll back, quit StableBar and run
