@@ -1,13 +1,13 @@
 ---
 name: setup-macos
-description: Configure macOS for someone coming from Windows - Finder (hidden files, path bar, folders first, sort by kind), screenshots to the clipboard, Spaces hotkeys moved off Ctrl+arrows, Karabiner-Elements rules for Windows-style Ctrl shortcuts outside terminals and Ctrl+click as Cmd+click, fast key repeat, and numbered workspaces per screen - FlashSpace workspaces on Caps Lock hotkeys, a SketchyBar top bar, Rectangle window snapping with gaps, the native menu bar auto-hidden, and AltTab on Cmd+Tab to switch windows rather than apps
+description: Configure macOS for someone coming from Windows - Finder (hidden files, path bar, folders first, sort by kind), screenshots to the clipboard, Spaces hotkeys moved off Ctrl+arrows, Karabiner-Elements rules for Windows-style Ctrl shortcuts outside terminals and Ctrl+click as Cmd+click, fast key repeat, and numbered workspaces per screen - FlashSpace workspaces on Caps Lock hotkeys, a StableBar top bar, Rectangle window snapping with gaps, the native menu bar auto-hidden, and AltTab on Cmd+Tab to switch windows rather than apps
 disable-model-invocation: true
 ---
 
 # Setup macOS
 
 Operating-system settings for a Mac: Finder, screenshots, the Spaces hotkeys, Karabiner-Elements,
-key repeat, a workspace setup (FlashSpace, SketchyBar, Rectangle) and AltTab. Run this **before** `/base:setup-zsh` — the terminal, shell and editor setup (Ghostty, zsh
+key repeat, a workspace setup (FlashSpace, StableBar, Rectangle) and AltTab. Run this **before** `/base:setup-zsh` — the terminal, shell and editor setup (Ghostty, zsh
 keybindings, herdr, LazyVim) lives there and expects the Spaces hotkeys from Step 5 to be done.
 
 Every step is idempotent and can be re-run. Each one backs up the preferences or file it changes
@@ -364,10 +364,10 @@ bar on top. Four tools, each with one job:
 | --- | --- | --- |
 | [FlashSpace](https://github.com/wojciech-kulik/FlashSpace) | Workspaces: which apps belong to which number, which screen each number lives on | Caps+1…9 switch, Caps+Shift+1…9 assign the focused app |
 | [Rectangle](https://rectangleapp.com) | Window size and position inside a screen, with gaps | Option or Caps+←/→ halves, Option or Caps+↑ maximize, Option+↓ minimize, or drag to an edge |
-| [SketchyBar](https://github.com/FelixKratz/SketchyBar) | The bar: workspace numbers with app icons, RAM, volume, battery, clock | Click a number to switch |
+| [StableBar](https://stablebar.app) | The bar: workspace numbers with app icons, RAM, volume, battery, clock | Click a number to switch |
 | Karabiner-Elements | Caps Lock sends Ctrl+Option+Cmd, the modifier for all of the above; Option+arrows (Win+arrows on a PC keyboard) forward to Rectangle | — |
 
-Use AskUserQuestion: "Set up numbered workspaces per screen with a top bar (FlashSpace, SketchyBar,
+Use AskUserQuestion: "Set up numbered workspaces per screen with a top bar (FlashSpace, StableBar,
 Rectangle)?" — "Yes (Recommended)" / "No". If no, skip to Step 14.
 
 Why not a tiling window manager: AeroSpace treats macOS native tabs (Finder, Ghostty) as separate
@@ -405,7 +405,7 @@ Ctrl+←/→ word-jump rule sends them, and Rectangle would take those too.
 
 ### 10. Menu bar auto-hide
 
-SketchyBar draws its own bar where the menu bar is, so the native one has to auto-hide. App menus
+StableBar draws its own bar where the menu bar is, so the native one has to auto-hide. App menus
 come back when the pointer touches the top edge.
 
 ```bash
@@ -428,8 +428,8 @@ brew install --cask flashspace
 ```
 
 FlashSpace reads its settings file at launch and writes it back on quit, so edit it while the app
-is not running. Turn on the SketchyBar integration (its default script already sends the event
-Step 12 listens for) and hide the menu bar title and icon:
+is not running. Hide the menu bar title and icon. The StableBar workspace buttons poll the FlashSpace CLI;
+they do not require FlashSpace integration scripts:
 
 ```bash
 pkill -x FlashSpace || true
@@ -440,7 +440,7 @@ python3 - "$F" <<'EOF'
 import json, os, sys
 path = sys.argv[1]
 settings = json.load(open(path)) if os.path.exists(path) else {}
-settings.update({"enableIntegrations": True, "showMenuBarIcon": False, "showMenuBarTitle": False})
+settings.update({"showMenuBarIcon": False, "showMenuBarTitle": False})
 json.dump(settings, open(path, "w"), indent=2)
 EOF
 ```
@@ -486,37 +486,64 @@ flashspace assign-app --name <bundle id> --workspace <number> --activate false
 for n in 1 2 3 4 5 6 7 8 9; do printf '%s: ' "$n"; flashspace list-apps "$n" | paste -sd, -; done
 ```
 
-### 12. SketchyBar
+### 12. StableBar
 
-The look is [unsecretised/sketchybar-config](https://github.com/unsecretised/sketchybar-config).
-It has no license, so this skill doesn't redistribute it: download the pinned commit and apply
-this skill's changes on top. `assets/sketchybar/patch.py` switches its workspace buttons from
-bobrwm to FlashSpace, adds a RAM item (macOS memory pressure) and sets the bar's offset and side
-padding from `GAP`. It moves an existing `~/.config/sketchybar` to `sketchybar.bak-<timestamp>`.
+StableBar displays the FlashSpace workspaces through script widgets; its built-in workspace
+source does not support FlashSpace. The Dot theme uses translucent capsules and the system font;
+workspaces use a Nerd Font for app icons. Sound sits with the menu-bar items and quick toggles;
+system stats and battery sit together. The configured bar is 36 points high with a 7-point offset.
+
+Install StableBar and the font:
 
 ```bash
-brew tap FelixKratz/formulae
-brew trust --formula felixkratz/formulae/sketchybar
-brew install sketchybar
+brew install --cask seb-graf/tap/stablebar
 brew install --cask font-jetbrains-mono-nerd-font
-
-SRC="$(mktemp -d)/sketchybar-config"
-git clone -q https://github.com/unsecretised/sketchybar-config "$SRC"
-git -C "$SRC" checkout -q 07cf294e0572421c4c29e142668c4a50528a342f
-python3 <this-skill-dir>/assets/sketchybar/patch.py --source "$SRC" --gap "$GAP" --always-shown <screen count>
-brew services start felixkratz/formulae/sketchybar
 ```
 
-`brew services` also starts it at login. Verify:
+Back up an existing StableBar configuration before installing the supplied starter. If an existing
+configuration is present, preserve it and merge only missing widgets and styling, rather than
+replacing the user's changes. For a fresh install:
 
 ```bash
-sketchybar --query bar | python3 -c 'import json,sys; print(", ".join(json.load(sys.stdin)["items"]))'
+S=<this-skill-dir>/assets/stablebar
+mkdir -p "$HOME/.config/stablebar/scripts"
+cp "$S/flashspace-workspace.py" "$HOME/.config/stablebar/scripts/flashspace-workspace.py"
+cp "$S/config.json" "$HOME/.config/stablebar/config.json"
+python3 - "$HOME/.config/stablebar/config.json" <screen-count> <<'EOF'
+import json, sys
+path, screen_count = sys.argv[1], int(sys.argv[2])
+with open(path) as f:
+    config = json.load(f)
+for widget in config["widgets"]:
+    if widget["id"].startswith("flashspace-"):
+        widget["command"] += f" {screen_count}"
+with open(path, "w") as f:
+    json.dump(config, f, indent=2)
+EOF
+/Applications/StableBar.app/Contents/MacOS/StableBar --validate "$HOME/.config/stablebar/config.json"
 ```
 
-Expect `workspace.1` … `workspace.9`, `front_app`, `ram`, `battery`, `volume`, `clock` and the
-music items. Workspaces 1…(screen count) always show; the rest appear while they hold running
-apps. The RAM figure is memory pressure, not Activity Monitor's "Memory Used", which counts
-compressed memory as used and sits near 80% on a healthy Mac.
+For an existing configuration, back up `~/.config/stablebar` into `$BK`, then merge the starter's
+FlashSpace widgets, groups, and requested styling by ID; preserve existing widgets, profiles,
+packages, display layouts and preferences. Update the script only after backing it up. Validate
+before starting the bar. If a widget ID already exists, preserve its settings instead of replacing
+it. Ensure its screen layouts include the added widgets and use the explicit `flashspace` group.
+
+The first `<screen-count>` workspace buttons always show; the others hide while empty and inactive. Buttons poll
+FlashSpace every three seconds, show app icons, and click through to FlashSpace. They do not use
+StableBar's built-in AeroSpace/macOS Spaces selector. The default icon is used for unknown apps.
+
+Open StableBar, allow Accessibility access and enable launch at login. Configure the optional
+AI Usage package in Settings → Store, review its permissions, and add it before system stats in
+the `system-status` group. In its settings choose **What's used**. Configure its data sources and
+credentials through the package's own setup; do not copy credentials from another machine.
+
+If replacing an existing SketchyBar, leave its configuration in place and stop its service only
+after StableBar is visible and the buttons work. To roll back, quit StableBar and run
+`brew services start sketchybar`. FlashSpace may still have old SketchyBar event hooks: remove
+those only when switching bars, preserving any other user-defined hooks. Confirm that workspaces,
+clicks, app icons, all screens, the bar and Rectangle's gaps work; the configuration validator
+alone does not check the live desktop. Restore `$BK` if the new setup fails.
 
 ### 13. Rectangle
 
