@@ -200,7 +200,9 @@
             "accent": "@token.warning",
             "foreground": "@token.warning"
           }
-        }
+        },
+        "foreground": "#ffffff",
+        "accent": "#ffffff"
       },
       "type": "system",
       "display": "all",
@@ -240,25 +242,25 @@
       "group": "system-status"
     },
     {
-      "details": true,
-      "id": "widget-c75d7bdb",
+      "id": "menu-bar-items",
+      "type": "menuBarItems",
       "position": "right",
-      "type": "battery",
-      "display": "all",
-      "group": "system-status"
+      "group": "programs"
     },
     {
       "id": "sound",
       "type": "audio",
       "position": "right",
       "details": true,
-      "group": "programs"
+      "group": "clock"
     },
     {
-      "id": "menu-bar-items",
-      "type": "menuBarItems",
+      "details": true,
+      "id": "widget-c75d7bdb",
       "position": "right",
-      "group": "programs"
+      "type": "battery",
+      "display": "all",
+      "group": "clock"
     },
     {
       "id": "quick-toggles",
@@ -282,14 +284,15 @@
         "emptyTrash",
         "ejectDisks"
       ],
-      "group": "programs"
+      "group": "clock"
     },
     {
       "id": "clock",
       "type": "clock",
       "position": "right",
       "format": "EEE MMM d  HH:mm",
-      "details": true
+      "details": true,
+      "group": "clock"
     }
   ],
   "groupDefaults": {
@@ -333,6 +336,17 @@
       }
     },
     "system-status": {},
-    "programs": {}
+    "programs": {},
+    "clock": {
+      "members": [
+        {
+          "type": "clock"
+        },
+        {
+          "id": "widget-c75d7bdb"
+        }
+      ]
+    },
+    "agent-usage": {}
   }
 }
