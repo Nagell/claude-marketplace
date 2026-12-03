@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.9.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.8.0...base-v2.9.0) (2026-12-03)
+
+
+### Features
+
+* **base:** replace SketchyBar with StableBar setup ([02ba10c](https://github.com/Nagell/claude-marketplace/commit/02ba10c9fc19c21b4bf7ef0040a4111083b6ffc9))
+* **base:** replace SketchyBar with StableBar setup ([283e758](https://github.com/Nagell/claude-marketplace/commit/283e758eac73a2df799b78d41b56a880164bbd97))
+* **base:** replace SketchyBar with StableBar setup ([fd9d5dd](https://github.com/Nagell/claude-marketplace/commit/fd9d5dd78c879ef85ae625f4f01a393eca57da06))
+
+
+### Bug Fixes
+
+* **base:** align StableBar groups and usage styling ([c5e0c30](https://github.com/Nagell/claude-marketplace/commit/c5e0c30e5175bce5cd0a29a587dbce6d3180e457))
+* **base:** expand FlashSpace workspace icons ([5ff0b15](https://github.com/Nagell/claude-marketplace/commit/5ff0b15b59b08ed6a12a3d6740c55dabe2094c5f))
+
 ## [2.8.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.7.0...base-v2.8.0) (2026-11-30)
 
 
