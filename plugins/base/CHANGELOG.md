@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.9.1](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.0...base-v2.9.1) (2026-12-04)
+
+
+### Documentation
+
+* **base:** first runs of new code stay on Opus ([9a76d47](https://github.com/Nagell/claude-marketplace/commit/9a76d472ad8bf078843cf456d357c7d519e63910))
+* **base:** model rules for run agents ([019e7f3](https://github.com/Nagell/claude-marketplace/commit/019e7f3abbe6392785d58ddd7f91b722351a01a7))
+* **base:** pick agent models by role, coding on Sonnet medium ([939e204](https://github.com/Nagell/claude-marketplace/commit/939e2044929964e345971d432f718627a3e905af))
+* **base:** pick agent models by role, coding on Sonnet medium ([8037ff0](https://github.com/Nagell/claude-marketplace/commit/8037ff07d60aed5ed43e2985969d8e279d15fb88))
+* **base:** run agents on Sonnet medium too ([44456a9](https://github.com/Nagell/claude-marketplace/commit/44456a94c10a5893971aefeba1a9f1dbdc1bbaa6))
+
 ## [2.9.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.8.0...base-v2.9.0) (2026-12-03)
 
 
