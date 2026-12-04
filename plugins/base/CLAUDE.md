@@ -37,7 +37,12 @@ The author's personal rule; other users can drop this section.
 
 ## Models
 
-- Coding: Opus 5.5 medium (current default, not benchmarked)
+Pick the model by the agent's role, and set both `model` and `effort` on every agent; an unset
+effort falls back to the default, not to these.
+
+- Main session: Opus 5.5 (planning, coordination, decisions)
+- Planning agents (plans, OpenSpec changes, plan checks, design): Opus 5.5 medium
+- Coding agents (implementing, fixing, refactoring, their tests): Sonnet 5.5 medium (trial, not benchmarked)
 - Simple helpers (search, lookups, summaries, commit messages): Haiku 5.5 high (not benchmarked)
 - Review slices: Haiku 5.5 max (about 7 agents, ~400 lines each)
 - Review refuters: Opus 5.5 medium (every severity)
