@@ -3,6 +3,7 @@ import datetime as dt
 import io
 import json
 import os
+from unittest import mock
 
 from helpers import FIXTURES, TempHome, asst, human, skill_load, usage
 import models
@@ -430,6 +431,29 @@ class Rules(TempHome):
     def test_new_base_effort_is_written_out(self):
         out = models.update_role_table(self.skill_text, ["- Review refuters: Opus 5.5 high"])
         self.assertIn("| refuters (step 5)                      | opus, high    | opus, high     |", out)
+
+    def test_file_importing_another_is_left_alone(self):
+        with open(self.user, "w") as fh:
+            fh.write(f"@{self.repo}\n\n# Work\n\n- keep me\n")
+        before = open(self.user).read()
+        out = self.apply(True)
+        self.assertEqual(out["imports"], [self.user])
+        self.assertEqual(open(self.user).read(), before)
+        self.assertIn("Sonnet 5.5 high", self.section(self.repo))
+
+    def test_import_by_home_path_is_recognised(self):
+        home = os.path.join(self.tmp, "home")
+        os.makedirs(home)
+        os.rename(self.repo, os.path.join(home, "base.md"))
+        os.symlink(os.path.join(home, "base.md"), self.repo)
+        with open(self.user, "w") as fh:
+            fh.write("@~/base.md\n")
+        with mock.patch.dict(os.environ, {"HOME": home}):
+            out = self.apply(False)
+        self.assertEqual(out["imports"], [self.user])
+
+    def test_files_without_imports_both_get_the_section(self):
+        self.assertEqual(self.apply(False)["imports"], [])
 
     def test_write_follows_symlink_and_keeps_mode(self):
         real = os.path.join(self.tmp, "dotfiles-CLAUDE.md")

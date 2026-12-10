@@ -157,7 +157,7 @@ python3 $SKILL_DIR/scripts/models.py --rules '<scratchpad>/models.md' --claude-m
   --review-skill <repo>/plugins/base/skills/review-mr/SKILL.md
 ```
 
-Name every line in `dropped` (no task, or a model and effort the script cannot read) and fix or leave it. An `error` (exit 1) means no line was left: nothing changes. Show `diff` (both `## Models` sections, kept identical, and the rows of review-mr's fallback role table in `plugins/base/skills/review-mr/SKILL.md` step 4 that the `- Review` lines cover) and ask one AskUserQuestion: `Apply (Recommended)` or `Leave the files`. On yes rerun with `--write`; it writes the merged lines (`section`) into an existing `## Models` section or appends one, and changes nothing else. On no, none of the three files changes.
+A file in `imports` pulls another listed file in with an `@path` line (`plugin-setup` adds `@~/.claude/plugins/marketplaces/dawidnitka/plugins/base/CLAUDE.md` to `~/.claude/CLAUDE.md`), so it already loads that `## Models` section and the script leaves it unchanged; say so in one line. Name every line in `dropped` (no task, or a model and effort the script cannot read) and fix or leave it. An `error` (exit 1) means no line was left: nothing changes. Show `diff` (both `## Models` sections, kept identical, and the rows of review-mr's fallback role table in `plugins/base/skills/review-mr/SKILL.md` step 4 that the `- Review` lines cover) and ask one AskUserQuestion: `Apply (Recommended)` or `Leave the files`. On yes rerun with `--write`; it writes the merged lines (`section`) into an existing `## Models` section or appends one, and changes nothing else. On no, none of the three files changes.
 
 ## Tests
 
