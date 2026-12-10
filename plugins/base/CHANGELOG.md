@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.9.3](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.2...base-v2.9.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **base:** import the base CLAUDE.md instead of copying it ([355b298](https://github.com/Nagell/claude-marketplace/commit/355b29888c7ef35672d702dc1d8900534eece89d))
+* **base:** plugin-setup finds the config folder and marketplace path ([0dd37f6](https://github.com/Nagell/claude-marketplace/commit/0dd37f660e1387ffc0a4aedede184e85f0e6c2b4))
+* **base:** plugin-setup imports the base CLAUDE.md instead of copying it ([7582190](https://github.com/Nagell/claude-marketplace/commit/75821908b3efcf4f87b96115e92dc71ecabe9601))
+* **base:** skip a CLAUDE.md that imports the base in usage's Models write ([90b449c](https://github.com/Nagell/claude-marketplace/commit/90b449c0ab14bf9e5ea8bb8e4ca6b50ff71ba50a))
+
 ## [2.9.2](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.1...base-v2.9.2) (2026-12-10)
 
 
