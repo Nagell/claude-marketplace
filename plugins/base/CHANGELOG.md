@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.9.2](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.1...base-v2.9.2) (2026-12-10)
+
+
+### Documentation
+
+* **base:** refresh the base CLAUDE.md ([d315c98](https://github.com/Nagell/claude-marketplace/commit/d315c98dffa44d280debef58078cd6e89ef4af76))
+* **base:** refresh the base CLAUDE.md ([d7e4627](https://github.com/Nagell/claude-marketplace/commit/d7e4627d058df02bb3061781e7307e7b401a9ede))
+
 ## [2.9.1](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.0...base-v2.9.1) (2026-12-04)
 
 
