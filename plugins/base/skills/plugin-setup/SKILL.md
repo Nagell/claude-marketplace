@@ -41,8 +41,9 @@ Install recommended Claude Code plugins and marketplaces with interactive select
    After installation, tell the user to restart Claude Code to activate the plugins.
 
 5. **Step 3 — Global CLAUDE.md instructions**: After installation, offer to load this plugin's `CLAUDE.md` as global instructions by importing it, not copying it, so every plugin update reaches the user without a merge.
-   - The import line is `@~/.claude/plugins/marketplaces/dawidnitka/plugins/base/CLAUDE.md`: the marketplace copy, which plugin updates refresh. Claude Code loads `@` imports in `~/.claude/CLAUDE.md` without an approval dialog.
-   - **`~/.claude/CLAUDE.md` already has the line**: say so and skip this step.
+   - **Config folder**: `$CLAUDE_CONFIG_DIR` when set, else `~/.claude`. The user's global file is `<config folder>/CLAUDE.md`; every "it" below means that file.
+   - **Import path**: read `<config folder>/plugins/known_marketplaces.json` and take `installLocation` of the `dawidnitka` entry, then append `/plugins/base/CLAUDE.md`. That is the marketplace copy, which plugin updates refresh; never the `plugins/cache/...` copy, whose folder name changes with every version. Check that the file exists. When the path starts with the home folder, write that part as `~`. The import line is `@` plus the path, e.g. `@~/.claude/plugins/marketplaces/dawidnitka/plugins/base/CLAUDE.md`. No `dawidnitka` entry, or no file there: say so and skip this step. Claude Code loads `@` imports in the user's global file without an approval dialog.
+   - **It already has an import of that file**: say so and skip this step.
    - **It does NOT exist**: Use `AskUserQuestion` to ask:
      - "Yes, create it with the import (Recommended)" — write the import line, then a blank line and `# My Instructions`, where the user adds their own rules
      - "No, skip" — do nothing
