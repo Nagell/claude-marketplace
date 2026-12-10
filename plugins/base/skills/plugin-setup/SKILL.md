@@ -40,16 +40,17 @@ Install recommended Claude Code plugins and marketplaces with interactive select
 
    After installation, tell the user to restart Claude Code to activate the plugins.
 
-5. **Step 3 — Global CLAUDE.md instructions**: After installation, offer to save this plugin's `CLAUDE.md` as the user's global Claude instructions (`~/.claude/CLAUDE.md`).
-   - Check if `~/.claude/CLAUDE.md` already exists.
-   - The template is this plugin's `CLAUDE.md`, at `../../CLAUDE.md` relative to this skill's base directory.
-   - **If it does NOT exist**: Use `AskUserQuestion` to ask:
-     - "Yes, create it (Recommended)" — copy the template to `~/.claude/CLAUDE.md`
+5. **Step 3 — Global CLAUDE.md instructions**: After installation, offer to load this plugin's `CLAUDE.md` as global instructions by importing it, not copying it, so every plugin update reaches the user without a merge.
+   - The import line is `@~/.claude/plugins/marketplaces/dawidnitka/plugins/base/CLAUDE.md`: the marketplace copy, which plugin updates refresh. Claude Code loads `@` imports in `~/.claude/CLAUDE.md` without an approval dialog.
+   - **`~/.claude/CLAUDE.md` already has the line**: say so and skip this step.
+   - **It does NOT exist**: Use `AskUserQuestion` to ask:
+     - "Yes, create it with the import (Recommended)" — write the import line, then a blank line and `# My Instructions`, where the user adds their own rules
      - "No, skip" — do nothing
-   - **If it DOES exist**: Read both `~/.claude/CLAUDE.md` and the template, show their contents to the user for comparison, then use `AskUserQuestion` to ask:
-     - "Append to existing (Recommended)" — append only the template's `##` sections whose heading the existing file doesn't already have, without its `# Global Instructions` title
-     - "Replace existing" — overwrite with the proposed content
+   - **It DOES exist**: Read it and the plugin's `CLAUDE.md` (`../../CLAUDE.md` relative to this skill's base directory). List the existing file's sections and rules that the plugin's file already covers, then use `AskUserQuestion` to ask:
+     - "Add the import and remove the duplicates (Recommended)" — back the file up next to it as `CLAUDE.md.bak-<date>`, put the import line first, then remove the listed duplicates. Claude Code joins imported text rather than overriding it, so a rule left in both places loads twice, and when the two copies differ Claude may follow either
+     - "Add the import only" — put the import line first and change nothing else
      - "Skip" — do nothing
+   - Afterwards tell the user that `/memory` lists the imported file under User instructions after a restart, and that their own file holds only additions: a rule that contradicts the base belongs in the base, not in an override.
 
 6. **Step 4 — Statusline**: Offer to install the bundled statusline (lean single-line: model, folder, branch, context bar, cost).
    - Use `AskUserQuestion` to ask:
