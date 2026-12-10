@@ -557,8 +557,25 @@ def read_text(path):
         return fh.read()
 
 
+IMPORT = re.compile(r"(?:^|\s)@(\S+)", re.M)
+
+
+def imported_paths(path, text):
+    """Real paths of the files a CLAUDE.md pulls in with `@path` (`~/` expanded, else relative to the file)."""
+    base = os.path.dirname(os.path.abspath(path))
+    return {os.path.realpath(os.path.join(base, os.path.expanduser(m))) for m in IMPORT.findall(text)}
+
+
+def importers(claude_mds, texts):
+    """The files that import another listed file: Claude Code loads the imported section through them,
+    so writing a section of their own would load it twice."""
+    real = {os.path.realpath(p) for p in claude_mds}
+    return [p for p in claude_mds if (imported_paths(p, texts[p]) & real) - {os.path.realpath(p)}]
+
+
 def apply_models(proposal, claude_mds, review_skill, write=False):
     """One diff over the `## Models` sections and review-mr's role table; files change only with write=True.
+    A file that imports another listed file is left alone (`imports`).
     An empty proposal (no line names a Claude model and effort) changes nothing and sets `error`."""
     import difflib
     lines, dropped = parse_lines(proposal)
@@ -566,6 +583,8 @@ def apply_models(proposal, claude_mds, review_skill, write=False):
         return {"lines": [], "dropped": dropped, "diff": "", "changed": [], "written": False,
                 "error": "no line names a Claude model and effort; nothing changes"}
     old = {p: read_text(p) for p in list(claude_mds) + [review_skill]}
+    skipped = importers(claude_mds, old)
+    claude_mds = [p for p in claude_mds if p not in skipped]
     section = merged_lines([old[p] for p in claude_mds], lines)
     targets = [(p, replace_section(old[p], section)) for p in claude_mds]
     review = [l for l in lines if l.startswith("- Review")]
@@ -580,7 +599,7 @@ def apply_models(proposal, claude_mds, review_skill, write=False):
         for path, new in new_texts.items():
             prices.write_atomic(path, new)
     return {"lines": lines, "section": section, "dropped": dropped, "diff": "".join(diff),
-            "changed": sorted(new_texts), "written": bool(write and new_texts)}
+            "changed": sorted(new_texts), "written": bool(write and new_texts), "imports": skipped}
 
 
 def load_results(case, bench_dir=BENCH_DIR):
