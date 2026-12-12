@@ -1,13 +1,14 @@
 -- Keep the restart record of the `setup-zsh resume` zsh block in step with the files open in
--- this nvim, so a herdr server restart or Herdr app reboot reopens them, not just whatever
--- was on the command line. The record is {cwd, argv}, argv = { "nvim", <current file>, <other
--- files> }: a Herdr app terminal label (HC_TERMINAL_ID) or a herdr pane file (HERDR_PANE_ID).
+-- this nvim, so a herdr server restart, Herdr app reboot or Orca restart reopens them, not just
+-- whatever was on the command line. The record is {cwd, argv}, argv = { "nvim", <current file>,
+-- <other files> }: a Herdr app terminal label (HC_TERMINAL_ID), a herdr pane file (HERDR_PANE_ID)
+-- or an Orca pane file (ORCA_PANE_KEY).
 -- Only when the zsh wrapper started this nvim (SETUP_ZSH_RESUME, parent zsh) or herdr started
 -- it straight as a terminal's own program (an agent's `pane.split --argv '["nvim", ...]'` in the
 -- Herdr app, or `exec nvim ...` in a herdr pane): an nvim that git, crontab or lazygit opens as an
 -- editor must not come back. The parent check runs even with SETUP_ZSH_RESUME set, because the
 -- wrapped program's children inherit that variable.
-if not (vim.env.HC_TERMINAL_ID or vim.env.HERDR_PANE_ID) then
+if not (vim.env.HC_TERMINAL_ID or vim.env.HERDR_PANE_ID or vim.env.ORCA_PANE_KEY) then
   return
 end
 -- The editor runs as `nvim --embed` under nvim's own UI process; its parent is the real one.
@@ -47,10 +48,13 @@ local function record()
   end
   last = json
 
+  local state = vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")
   if vim.env.HC_TERMINAL_ID then
     vim.system({ "hc", "label", vim.env.HC_TERMINAL_ID, "cmd-resume=" .. json })
+  elseif vim.env.ORCA_PANE_KEY then
+    vim.fn.mkdir(state .. "/orca-resume", "p")
+    vim.fn.writefile({ json }, state .. "/orca-resume/" .. vim.env.ORCA_PANE_KEY:gsub("[^%w._-]", "_"))
   else
-    local state = vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")
     local dir = state .. "/mdv-restore/" .. (vim.env.HERDR_SOCKET_PATH or ""):gsub("[^%w._-]", "_")
     vim.fn.mkdir(dir, "p")
     vim.fn.writefile({ json }, dir .. "/" .. vim.env.HERDR_PANE_ID:gsub("/", "_"))

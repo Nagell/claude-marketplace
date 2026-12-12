@@ -1,6 +1,6 @@
 ---
 name: setup-zsh
-description: Install and configure Zsh with zinit, Powerlevel10k, autosuggestions, syntax highlighting, and Nerd Fonts, plus optional terminal tools (glow, mdv, btop, the herdr TUI and Herdr app), a LazyVim Neovim editor (TypeScript, Vue, Python) and Python tooling (uv, IPython)
+description: Install and configure Zsh with zinit, Powerlevel10k, autosuggestions, syntax highlighting, and Nerd Fonts, plus optional terminal tools (glow, mdv, btop, the herdr TUI and Herdr app, Orca), a LazyVim Neovim editor (TypeScript, Vue, Python) and Python tooling (uv, IPython)
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,7 @@ This file is the run order: do Steps 1-21 in sequence. Long procedures live next
 
 - `scripts/install-font.sh` — Nerd Font install (Step 4)
 - `assets/zshrc/*.zsh` — the blocks Steps 6, 7, 8 and 14 put into `~/.zshrc`. To add one, Read the asset with the Read tool, then insert its exact content with the Edit tool (Write for a fresh `~/.zshrc`) at the place the step names.
-- `references/*.md` — step details: `glow.md`, `mdv.md`, `lazyvim.md`, `terminal.md`, `herdr-tui.md`, `herdr-app.md`, `herdr-spin.md`, `wsl-audio.md`
+- `references/*.md` — step details: `glow.md`, `mdv.md`, `lazyvim.md`, `terminal.md`, `herdr-tui.md`, `herdr-app.md`, `herdr-spin.md`, `orca.md`, `wsl-audio.md`
 - `tests/` — unit tests for the skill's Python helpers: `python3 -I -B -m unittest discover -s <this-skill-dir>/tests`
 
 Each step below says what it checks, when to skip, which question to ask, and where the details are.
@@ -640,7 +640,7 @@ There is no auto-start in `~/.zshrc` on WSL; a dedicated Windows Terminal profil
 
 If yes, follow the **Windows Terminal profile for herdr (WSL)** section of `references/terminal.md`: add a `herdr` profile to `settings.json` (back it up first), then ask "Make herdr the default Windows Terminal profile?".
 
-### 20. Install herdr: the TUI, the app, or both (optional)
+### 20. Install herdr: the TUI, the app, or both, and Orca resume (optional)
 
 [herdr](https://herdr.dev) runs AI coding agents (Claude Code, Codex, etc.) side by side, with a sidebar that tracks each agent's status. It comes in two independent products that can be installed side by side; nothing else in this skill depends on either:
 
@@ -656,9 +656,11 @@ command -v herdr-app >/dev/null && echo "herdr app: INSTALLED" || echo "herdr ap
 
 **2. Ask which one to set up.** Use AskUserQuestion: "Which herdr do you want to set up?" with options "Herdr TUI", "Herdr app", "Both" and "Neither". Mention what is already installed in the question; picking an installed one still runs its configuration.
 
-- **Neither:** skip to Step 21.
-- **Herdr app** or **Both:** follow this skill's `references/herdr-app.md` from top to bottom. With **Herdr app** alone, skip the rest of this step afterwards and go to Step 21.
-- **Herdr TUI** or **Both:** then follow `references/herdr-tui.md` from top to bottom: install with herdr's official installer if `NOT INSTALLED` (no sudo; on failure report the exact error and skip the rest of this step, no automatic retry), the Ghostty auto-start block on macOS (asks "Start herdr automatically when Ghostty opens?"), the version check against herdr-spin's 0.8.2 minimum, 1-line wheel scrolling (asks "Scroll 1 line per mouse wheel notch in herdr?"), and a multiSelect "herdr is installed. Set up any of these?" offering only what is still missing: herdr-spin, agent notifications, reopen nvim, btop, lazygit and mdv after a restart (mdv-restore).
+- **Neither:** skip to item 3 (Orca).
+- **Herdr app** or **Both:** follow this skill's `references/herdr-app.md` from top to bottom. With **Herdr app** alone, go on with item 3 (Orca) afterwards.
+- **Herdr TUI** or **Both:** then follow `references/herdr-tui.md` from top to bottom: install with herdr's official installer if `NOT INSTALLED` (no sudo; on failure report the exact error and go on with item 3 (Orca), no automatic retry), the Ghostty auto-start block on macOS (asks "Start herdr automatically when Ghostty opens?"), the version check against herdr-spin's 0.8.2 minimum, 1-line wheel scrolling (asks "Scroll 1 line per mouse wheel notch in herdr?"), and a multiSelect "herdr is installed. Set up any of these?" offering only what is still missing: herdr-spin, agent notifications, reopen nvim, btop, lazygit and mdv after a restart (mdv-restore).
+
+**3. Orca.** Independent of herdr. If Orca is installed (`~/.orca` exists, or the user works in Orca), use AskUserQuestion: "Reopen nvim, btop, lazygit and mdv in Orca terminals after an Orca or WSL restart?" — "Yes (Recommended)" / "No". On yes, follow `references/orca.md`.
 
 ### 21. Apply Configuration
 

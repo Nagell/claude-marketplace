@@ -69,7 +69,7 @@ grep -q 'require("config.resume")' ~/.config/nvim/lua/config/autocmds.lua 2>/dev
 
 Leave `$TMP` for the OS to clean up.
 
-`resume.lua` keeps the record of the `setup-zsh resume` zsh block (Step 20) in step with the files open in nvim, so a herdr server restart or Herdr app reboot reopens them, the current one first. It only acts inside a herdr pane or Herdr app terminal, when the zsh wrapper started nvim from the shell or herdr started it straight as the terminal's program (an agent's `pane.split --argv '["nvim", ...]'` in the Herdr app, or `exec nvim ...` in a herdr pane; the herdr TUI has no argv option); elsewhere, and for an nvim that git or lazygit opens as an editor, it does nothing. An existing LazyVim config can get it the same way: copy `resume.lua` and append the `require` line.
+`resume.lua` keeps the record of the `setup-zsh resume` zsh block (Step 20) in step with the files open in nvim, so a herdr server restart, Herdr app reboot or Orca restart reopens them, the current one first. It only acts inside a herdr pane, Herdr app terminal or Orca terminal, when the zsh wrapper started nvim from the shell or herdr started it straight as the terminal's program (an agent's `pane.split --argv '["nvim", ...]'` in the Herdr app, or `exec nvim ...` in a herdr pane; the herdr TUI has no argv option); elsewhere, and for an nvim that git or lazygit opens as an editor, it does nothing. An existing LazyVim config can get it the same way: copy `resume.lua` and append the `require` line.
 
 `lazyvim.json` turns on the extras `lang.typescript`, `lang.vue`, `lang.python`, `linting.eslint`, `formatting.prettier`, `lang.json`, `lang.yaml` and `lang.markdown`; `lazy-lock.json` pins plugin commits known to work together.
 
@@ -154,7 +154,7 @@ The transparent background only shows through if the terminal itself is transluc
 | `~/.config/nvim/lazy-lock.json` | `assets/lazyvim/lazy-lock.json` | Plugin commits that `Lazy! restore` checks out |
 | `~/.config/nvim/lua/config/keymaps.lua` | `assets/lazyvim/lua/config/keymaps.lua` | VS Code- and Windows-style shortcuts |
 | `~/.config/nvim/lua/config/options.lua` | `assets/lazyvim/lua/config/options.lua` | Windows-style selection (`keymodel`, `selectmode`); replaces the starter's copy |
-| `~/.config/nvim/lua/config/resume.lua` | `assets/lazyvim/lua/config/resume.lua` | Keeps the herdr restart record in step with the open files; loaded by a `require` line appended to `autocmds.lua` |
+| `~/.config/nvim/lua/config/resume.lua` | `assets/lazyvim/lua/config/resume.lua` | Keeps the herdr/Orca restart record in step with the open files; loaded by a `require` line appended to `autocmds.lua` |
 | `~/.config/nvim/lua/plugins/colorscheme.lua` | `assets/lazyvim/lua/plugins/colorscheme.lua` | Catppuccin Mocha, transparent; One Dark themes for previewing |
 | `~/.config/nvim/lua/plugins/explorer.lua` | `assets/lazyvim/lua/plugins/explorer.lua` | Tree shows all files; finder includes dotfiles |
 | `~/.config/nvim/lua/plugins/markdownlint.lua` | `assets/lazyvim/lua/plugins/markdownlint.lua` | Passes `--config ~/.markdownlint-cli2.yaml` to lint and format |
