@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.3...base-v2.10.0) (2026-12-12)
+
+
+### Features
+
+* **setup-zsh:** reopen nvim, btop, lazygit, mdv after Orca restart ([9821f2c](https://github.com/Nagell/claude-marketplace/commit/9821f2c8a055963e11073fd21cee1c84b278b92d))
+
 ## [2.9.3](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.2...base-v2.9.3) (2026-12-10)
 
 
