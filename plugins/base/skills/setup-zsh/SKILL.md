@@ -660,7 +660,7 @@ command -v herdr-app >/dev/null && echo "herdr app: INSTALLED" || echo "herdr ap
 - **Herdr app** or **Both:** follow this skill's `references/herdr-app.md` from top to bottom. With **Herdr app** alone, go on with item 3 (Orca) afterwards.
 - **Herdr TUI** or **Both:** then follow `references/herdr-tui.md` from top to bottom: install with herdr's official installer if `NOT INSTALLED` (no sudo; on failure report the exact error and go on with item 3 (Orca), no automatic retry), the Ghostty auto-start block on macOS (asks "Start herdr automatically when Ghostty opens?"), the version check against herdr-spin's 0.8.2 minimum, 1-line wheel scrolling (asks "Scroll 1 line per mouse wheel notch in herdr?"), and a multiSelect "herdr is installed. Set up any of these?" offering only what is still missing: herdr-spin, agent notifications, reopen nvim, btop, lazygit and mdv after a restart (mdv-restore).
 
-**3. Orca.** Independent of herdr. If Orca is installed (`~/.orca` exists, or the user works in Orca), use AskUserQuestion: "Reopen nvim, btop, lazygit and mdv in Orca terminals after an Orca or WSL restart?" — "Yes (Recommended)" / "No". On yes, follow `references/orca.md`.
+**3. Orca.** Independent of herdr. If Orca is installed (`~/.orca` exists, or the user works in Orca), use AskUserQuestion: "Reopen nvim, btop, lazygit and mdv in Orca terminals after an Orca or WSL restart?" — "Yes (Recommended)" / "No". On yes, follow `references/orca.md` sections 1 to 4. In the same AskUserQuestion call, ask "Install the Dimmed Graphite theme and Python Rich Syntax for Orca?" — "Yes (Recommended)" / "No". On yes, follow **Theme: Dimmed Graphite and Python Rich Syntax** in `references/orca.md`.
 
 ### 21. Apply Configuration
 

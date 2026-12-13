@@ -46,7 +46,55 @@ and check that `~/.local/state/orca-resume/` holds a file for the pane; quit nvi
 it is gone. A full test is a restart: open nvim, put the workspace to Sleep, quit Orca, run
 `wsl --shutdown` on WSL, open Orca again and wake the workspace.
 
+## Theme: Dimmed Graphite and Python Rich Syntax
+
+Two Orca plugins by the author of this skill, both content only (Orca loads them without an
+approval prompt):
+
+- [Dimmed Graphite](https://github.com/Nagell/dimmed-graphite): a neutral, soft-contrast dark
+  app theme with one color for the whole window frame, Material code colors, an amber accent and
+  a matching terminal theme.
+- [Python Rich Syntax](https://github.com/Nagell/python-rich-syntax): VS Code's MagicPython
+  grammar for `.py`, `.pyi` and `.pyw`, so functions, calls, parameters, attributes, `self` and
+  built-ins get their own colors. Orca's built-in Python colors only know keywords, strings,
+  numbers and comments.
+
+### Install
+
+On WSL, Orca's CLI inside WSL refuses plugin installs ("Plugin installs are not available on
+this runtime"), so call the Windows `orca.exe`. Run it from a Windows folder, or it complains
+about the UNC working directory:
+
+```bash
+if grep -qi microsoft /proc/version; then
+  WIN_LOCAL=$(wslpath "$(cmd.exe /c 'echo %LOCALAPPDATA%' 2>/dev/null | tr -d '\r')")
+  ORCA="$WIN_LOCAL/Programs/orca/resources/bin/orca.exe"
+  cd "$WIN_LOCAL"
+else
+  ORCA=orca
+fi
+"$ORCA" plugin list 2>/dev/null | grep -E 'dimmed-graphite|python-rich-syntax'
+```
+
+Install whichever is missing:
+
+```bash
+"$ORCA" plugin install https://github.com/Nagell/dimmed-graphite.git
+"$ORCA" plugin install https://github.com/Nagell/python-rich-syntax.git
+```
+
+### Select it
+
+Orca's CLI can't change appearance settings, so tell the user to open Settings → Appearance and:
+
+- set **both** the dark app theme and the dark editor theme to Dimmed Graphite (two separate
+  settings; with only the app theme, files keep Orca's built-in editor colors)
+- set the terminal theme to Dimmed Graphite, optional
+- set the left sidebar appearance back to the default: "Tinted" and "Match terminal" ignore the
+  theme's colors, and the frame no longer matches
+
 ## Uninstall
 
 Remove the `setup-zsh orca` block from `~/.zshrc` and delete `~/.local/state/orca-resume/`. Keep
-the `setup-zsh resume` block if the herdr TUI or Herdr app still uses it.
+the `setup-zsh resume` block if the herdr TUI or Herdr app still uses it. Remove the two plugins
+under Settings → Plugins.
