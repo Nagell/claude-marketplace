@@ -14,7 +14,7 @@
       "name": "base",
       "source": "./plugins/base",
       "description": "Foundational Claude Code configuration providing safety guardrails, automatic code formatting, MCP server integrations, and opinionated development defaults, plus MR/PR review in an isolated worktree and OpenSpec grill and plan-check steps. The essential starting point for any Claude Code workflow.",
-      "version": "2.12.0",
+      "version": "2.12.1",
       "keywords": [
         "setup",
         "hooks",
@@ -50,7 +50,7 @@
       "name": "extras",
       "source": "./plugins/extras",
       "description": "Optional developer tooling split out of base: skill authoring with evals, PR/MR descriptions kept current by a push hook (GitHub and GitLab), and isolated Playwright-managed browser sessions per agent.",
-      "version": "3.2.0",
+      "version": "3.2.1",
       "keywords": [
         "skills",
         "skill-creator",
