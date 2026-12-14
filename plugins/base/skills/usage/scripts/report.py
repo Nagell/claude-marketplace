@@ -18,8 +18,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
-import scan  # noqa: E402
+import prices
+import scan
 
 SETTINGS_PATH = os.path.join(scan.config_dir(), "settings.json")
 DEFAULT_RETENTION = 30
@@ -127,7 +127,7 @@ def apply_run_json(run, agents, findings, skipped):
 
 def _parse_time(value, fmt):
     try:
-        return dt.datetime.strptime(value, fmt).replace(tzinfo=dt.timezone.utc)
+        return dt.datetime.strptime(value, fmt).replace(tzinfo=dt.UTC)
     except (TypeError, ValueError):
         return None
 

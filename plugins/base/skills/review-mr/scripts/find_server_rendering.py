@@ -39,7 +39,7 @@ FRAMEWORKS = (
     {
         "name": "nuxt",
         "config": re.compile(r"(^|/)nuxt\.config\.(ts|mts|js|mjs|cjs)$"),
-        "setting": re.compile(r"(?<![\w$.])ssr\s*:\s*([^,}\n]+?)\s*(?=,|}|$)", re.M),
+        "setting": re.compile(r"(?<![\w$.])ssr\s*:\s*([^,}\n]+?)\s*(?=,|}|$)", re.MULTILINE),
         "off": re.compile(r"^false$"),
         "on": re.compile(r"^true$"),
         "default": "no `ssr` setting: Nuxt renders on the server by default",
@@ -47,7 +47,7 @@ FRAMEWORKS = (
     {
         "name": "next",
         "config": re.compile(r"(^|/)next\.config\.(ts|mts|js|mjs|cjs)$"),
-        "setting": re.compile(r"(?<![\w$.])output\s*:\s*([^,}\n]+?)\s*(?=,|}|$)", re.M),
+        "setting": re.compile(r"(?<![\w$.])output\s*:\s*([^,}\n]+?)\s*(?=,|}|$)", re.MULTILINE),
         # a static export still renders every page to HTML, at build time, so
         # hydration mismatches and browser globals during render still apply
         "off": re.compile(r"(?!)"),

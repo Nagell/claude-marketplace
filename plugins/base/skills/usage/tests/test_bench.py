@@ -9,6 +9,7 @@ import threading
 from unittest import mock
 
 from helpers import SKILL_DIR, TempHome
+
 import bench
 import models
 
@@ -33,7 +34,7 @@ def read(path):
 def without_delivery(text):
     """Drop the paragraph on how the report file is written: bench saves the agent's
     reply as the report, so that wording is not part of what a setup measures."""
-    return re.sub(r"^Write (?:your|the) report to .*?(?=\n\n)", "", text, count=1, flags=re.M | re.S)
+    return re.sub(r"^Write (?:your|the) report to .*?(?=\n\n)", "", text, count=1, flags=re.MULTILINE | re.DOTALL)
 
 
 class Case(TempHome):
@@ -43,7 +44,7 @@ class Case(TempHome):
 
     def test_brief_template_matches_review_mr(self):
         text = read(os.path.join(CASE, "setups", "review-mr-v1", "slice-brief.md"))
-        text = re.sub(r"^\{/?drop\}\n", "", text, flags=re.M)
+        text = re.sub(r"^\{/?drop\}\n", "", text, flags=re.MULTILINE)
         for k, v in BACK.items():
             text = text.replace(k, v)
         self.assertEqual(without_delivery(text), without_delivery(read(os.path.join(REVIEW_MR, "agent-brief.md"))))
@@ -64,7 +65,7 @@ class Case(TempHome):
 
     def test_answer_key_items_complete(self):
         key = read(os.path.join(CASE, "answer-key.md"))
-        items = re.split(r"^### ", key, flags=re.M)[1:]
+        items = re.split(r"^### ", key, flags=re.MULTILINE)[1:]
         self.assertEqual(len(items), 14)
         for item in items:
             self.assertRegex(item, r"^[HSD]\d \((high|medium|low)\)")

@@ -5,9 +5,10 @@ import json
 import os
 
 from helpers import TempHome, agent_call, asst, human, skill_load, usage
+
 import report
 
-NOW = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 11, 21, tzinfo=dt.UTC)
 RM = "base:review-mr"
 
 

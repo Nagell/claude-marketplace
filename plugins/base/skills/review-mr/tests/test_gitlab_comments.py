@@ -13,7 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import gitlab_comments as gl  # noqa: E402
+import gitlab_comments as gl
 
 MR = "projects/9/merge_requests/3"
 DIFF = "@@ -10,3 +10,5 @@ def f():\n ctx10\n+add11\n+add12\n ctx13\n-old\n+add14\n"

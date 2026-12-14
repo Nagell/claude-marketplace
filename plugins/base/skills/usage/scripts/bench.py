@@ -24,8 +24,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
-import scan  # noqa: E402
+import prices
+import scan
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BENCH_DIR = os.path.join(SKILL_DIR, "references", "bench")
@@ -221,14 +221,14 @@ def history_runs(case_dir, results):
 
 def model_from_name(text):
     """'Haiku 5.5 max (about 7 agents)' -> ('claude-haiku-5-5', 'max')."""
-    m = re.match(r"\s*(Opus|Sonnet|Haiku|Fable|Mythos)\s+([0-9.]+)\s+(low|medium|high|xhigh|max)\b", text, re.I)
+    m = re.match(r"\s*(Opus|Sonnet|Haiku|Fable|Mythos)\s+([0-9.]+)\s+(low|medium|high|xhigh|max)\b", text, re.IGNORECASE)
     if not m:
         return None
     return f"claude-{m.group(1).lower()}-{m.group(2).replace('.', '-')}", m.group(3).lower()
 
 
 def models_section(text):
-    m = re.search(r"^## Models\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    m = re.search(r"^## Models\s*\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
     if not m:
         return None
     out = {}
@@ -445,10 +445,10 @@ def save_reply(report, result, work=None):
 
 
 DENIED = re.compile(r"report (is |was )?not (saved|written)|could(n't| not) (save|write)|"
-                    r"write[^\n]{0,120}(was )?(denied|refused)|(denied|refused)[^\n]{0,60}\bwrite", re.I)
+                    r"write[^\n]{0,120}(was )?(denied|refused)|(denied|refused)[^\n]{0,60}\bwrite", re.IGNORECASE)
 
 
-LEDGER = re.compile(r"coverage ledger|promises versus behaviou?r|^\|.*\|[ \t]*$", re.I | re.M)
+LEDGER = re.compile(r"coverage ledger|promises versus behaviou?r|^\|.*\|[ \t]*$", re.IGNORECASE | re.MULTILINE)
 
 
 def report_problem(report):
@@ -467,7 +467,7 @@ def report_problem(report):
 def render(template_path, values):
     with open(template_path, encoding="utf-8") as fh:
         text = fh.read()
-    text = re.sub(r"\{drop\}.*?\{/drop\}\n?", "", text, flags=re.S)
+    text = re.sub(r"\{drop\}.*?\{/drop\}\n?", "", text, flags=re.DOTALL)
     for k, v in values.items():
         text = text.replace("{" + k + "}", str(v))
     return text

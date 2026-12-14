@@ -97,8 +97,7 @@ class Tree:
 def glob_to_regex(pattern: str) -> re.Pattern:
     """Translate a ``**``-style glob to a regex over a repo-relative path."""
     pattern = pattern.strip().lstrip("/")
-    if pattern.startswith("./"):
-        pattern = pattern[2:]
+    pattern = pattern.removeprefix("./")
     out, i = "", 0
     while i < len(pattern):
         c = pattern[i]

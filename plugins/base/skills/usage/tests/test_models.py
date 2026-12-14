@@ -6,11 +6,12 @@ import os
 from unittest import mock
 
 from helpers import FIXTURES, TempHome, asst, human, skill_load, usage
+
 import models
 import prices
 import report
 
-NOW = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 11, 21, tzinfo=dt.UTC)
 
 
 def fixture(name):

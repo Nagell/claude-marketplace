@@ -61,7 +61,7 @@ def request(sock_path: str, method: str, params: dict) -> dict | None:
                 io.write(payload.encode())
                 io.flush()
                 line = io.readline()
-    except (OSError, socket.timeout):
+    except (TimeoutError, OSError):
         return None
     if not line:
         return None

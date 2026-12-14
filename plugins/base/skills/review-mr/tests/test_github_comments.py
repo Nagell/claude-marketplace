@@ -15,7 +15,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import github_comments as g  # noqa: E402
+import github_comments as g
 
 HEAD = "h" * 40
 BASE = "b" * 40

@@ -274,7 +274,7 @@ def cmd_edit(a) -> None:
 
 
 SEVERITY = re.compile(r"\*\*(Critical|Blocker|High|Medium|Low)\b")
-SUGGESTION = re.compile(r"^\s*(`{3,}|~{3,})suggestion", re.M)
+SUGGESTION = re.compile(r"^\s*(`{3,}|~{3,})suggestion", re.MULTILINE)
 
 
 def severity(body: str) -> str | None:
@@ -550,7 +550,7 @@ def outside_body(ref: str, body: str) -> str:
     path = ref.rsplit(":", 1)[0]
     lang = path.rsplit(".", 1)[-1] if "." in path.rsplit("/", 1)[-1] else ""
     body = re.sub(r"^(\s*)(`{3,}|~{3,})suggestion\S*", rf"\1\2{lang}", body,
-                  flags=re.M)
+                  flags=re.MULTILINE)
     return f"**Outside the diff - `{ref}`**\n\n{body}"
 
 

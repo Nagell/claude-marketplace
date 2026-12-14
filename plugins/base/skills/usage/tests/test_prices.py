@@ -3,6 +3,7 @@ import os
 import unittest
 
 from helpers import FIXTURES, TempHome, usage
+
 import prices
 
 

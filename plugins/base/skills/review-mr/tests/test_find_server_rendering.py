@@ -7,7 +7,7 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-import find_server_rendering  # noqa: E402
+import find_server_rendering
 
 
 def git(repo: Path, *args: str) -> str:

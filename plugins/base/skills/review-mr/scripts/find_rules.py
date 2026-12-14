@@ -50,7 +50,7 @@ def repo_name_from_url(url: str) -> str:
     local paths alike.
     """
     tail = re.split(r"[/:]", url.strip().rstrip("/"))[-1]
-    return tail[:-4] if tail.endswith(".git") else tail
+    return tail.removesuffix(".git")
 
 
 def repo_name_from_git(repo_dir: str) -> str:

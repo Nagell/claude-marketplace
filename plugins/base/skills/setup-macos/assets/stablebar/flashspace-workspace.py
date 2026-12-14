@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json
-import subprocess
 import shutil
+import subprocess
 import sys
 
 workspace = sys.argv[1]

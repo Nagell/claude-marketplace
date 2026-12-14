@@ -4,10 +4,22 @@ import os
 import subprocess
 import sys
 
-from helpers import SKILL_DIR, TempHome, agent_call, asst, command, human, notification, skill_call, skill_load, usage
+from helpers import (
+    SKILL_DIR,
+    TempHome,
+    agent_call,
+    asst,
+    command,
+    human,
+    notification,
+    skill_call,
+    skill_load,
+    usage,
+)
+
 import scan
 
-NOW = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)
+NOW = dt.datetime(2026, 11, 21, tzinfo=dt.UTC)
 RM = "base:review-mr"
 
 

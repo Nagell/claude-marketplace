@@ -15,7 +15,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
+import prices
+
 
 def config_dir():
     """Claude Code's config folder: CLAUDE_CONFIG_DIR when set, else ~/.claude."""
@@ -46,7 +47,7 @@ def parse_ts(value):
         t = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
-    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+    return t if t.tzinfo else t.replace(tzinfo=dt.UTC)
 
 
 def read_jsonl(path):
@@ -471,7 +472,7 @@ def find_sessions(projects_dir, since_epoch):
 
 def scan(days=30, projects_dir=PROJECTS_DIR, table=None, now=None):
     table = table or prices.PriceTable()
-    now = now or dt.datetime.now(dt.timezone.utc)
+    now = now or dt.datetime.now(dt.UTC)
     since = now - dt.timedelta(days=days)
     counters = Counters()
     seen = set()
