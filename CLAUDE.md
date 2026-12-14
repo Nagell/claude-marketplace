@@ -51,3 +51,13 @@ Inherit from the base plugin's CLAUDE.md:
 - pnpm as default package manager
 - No AI attribution in commits
 - Simple, readable code - no over-engineering
+
+## Tests and Lint
+
+Run `bash scripts/test.sh` before pushing. CI runs the same script on Ubuntu and macOS (`/bin/bash` 3.2), and any failing test or lint warning fails it. Things that bit before:
+
+- Python 3.9 is the floor (macOS system `python3`); ruff targets `py39`. No `datetime.UTC`, `itertools.pairwise` or other 3.10+ APIs, and add `from __future__ import annotations` before using `X | None` hints.
+- A Python script with a shebang must be executable in git (`git update-index --chmod=+x <file>`). Ruff skips this check (EXE001) on WSL, so only CI catches it.
+- Skill tests import `helpers` before the scripts it puts on `sys.path`; ruff's isort config keeps that order, so don't reorder by hand.
+- `references/` and `fixtures/` hold saved snapshots and are excluded from shellcheck and ruff. Don't fix lint there.
+- Fix a warning without changing behaviour. When the code is deliberate (literal `~` matching in the hook, a CLI catch-all `except`), add an inline ignore with the reason.
