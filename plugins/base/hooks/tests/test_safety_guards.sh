@@ -20,11 +20,16 @@ git -C "$WORK" init -q repo
 cd "$WORK/repo"
 
 PASS=0 FAIL=0
+# ALLOW is the SAFETY_GUARDS_ENV_WRITE_ALLOW value and CWD the session's working
+# directory for the cases that follow; both are passed to the hook as Claude Code
+# would (environment variable, "cwd" field).
+ALLOW=""
+CWD="$WORK/repo"
 check() {
   local want=$1 cmd=$2 out rc got
   out=$(printf '%s' "$cmd" |
-    python3 -c 'import json,sys; print(json.dumps({"tool_name": "Bash", "tool_input": {"command": sys.stdin.read()}}))' |
-    HOME="$WORK" "$HOOK" 2>/dev/null)
+    python3 -c 'import json,sys; print(json.dumps({"tool_name": "Bash", "cwd": sys.argv[1], "tool_input": {"command": sys.stdin.read()}}))' "$CWD" |
+    HOME="$WORK" SAFETY_GUARDS_ENV_WRITE_ALLOW="$ALLOW" "$HOOK" 2>/dev/null)
   rc=$?
   if [ "$rc" = 2 ]; then got=block
   elif [ "$rc" != 0 ]; then got="error (exit $rc)"
@@ -81,6 +86,46 @@ check allow 'cp .env.example .env.sample'
 check allow 'echo X=1 > .env.example'
 check allow 'npm test > /dev/null && grep -r process.env src'
 check allow 'cp .env backup.txt'
+
+# .env exceptions from SAFETY_GUARDS_ENV_WRITE_ALLOW
+ALLOW='~/wt-*/.env, ~/wt-*/.env.bak,/srv/qa/.env'
+CWD="$WORK/wt-a"
+check allow 'cp envs/awstest_7225.env .env'
+check allow 'cp .env .env.bak'
+check allow 'printf "A=b\n" >> .env'
+check allow 'echo X=1 > ./sub/../.env'
+check allow "cp x $WORK/wt-b/.env"
+check allow 'cp x /srv/qa/.env'
+check allow 'cp x .env.example'
+check block 'cp x ../outside/.env'
+check block 'cp x /srv/qa/../other/.env'
+check block 'cp x /etc/app/.env'
+check block 'cp x .env.local'
+check block 'cp x $WT/.env'
+check block 'cp x ~other/.env'
+check block 'cp x ~/wt-*/.env'
+check block 'SAFETY_GUARDS_ENV_WRITE_ALLOW=* cp x /etc/app/.env'
+CWD="$WORK/repo"
+check block 'cp x .env'
+check allow "cd $WORK/wt-x && cp a .env"
+check allow "cd $WORK/wt-x && printf 'A=b' >> .env"
+check block 'cd /etc/app && cp a .env'
+check block 'cd $WT && cp a .env'
+check block "cd $WORK/wt-x/.. && cp a .env"
+CWD=""
+check block 'cp x .env'
+check allow "cd $WORK/wt-x && cp a .env"
+ALLOW='  ~/wt-*/.env ,  ~/wt-*/.env.bak , '
+CWD="$WORK/wt-a"
+check allow 'cp envs/awstest_7225.env .env'
+check allow 'cp .env .env.bak'
+check block 'cp x /srv/qa/.env'
+ALLOW=""
+check block 'cp envs/awstest_7225.env .env'
+check block 'SAFETY_GUARDS_ENV_WRITE_ALLOW=* cp x .env'
+check block "cd $WORK/wt-x && cp a .env"
+check allow 'cp x .env.example'
+CWD="$WORK/repo"
 
 # Hardcoded secrets: still blocked
 check block 'export API_KEY=abcdefghijklmnop1234'

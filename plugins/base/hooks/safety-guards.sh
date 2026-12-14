@@ -18,6 +18,9 @@ INPUT=$(cat)
 # Pattern handles JSON-escaped quotes (\") by matching [^"\\] OR escape sequences (\\.)
 COMMAND=$(echo "$INPUT" | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\(\([^"\\]*\(\\.[^"\\]*\)*\)\)".*/\1/p' 2>/dev/null | sed 's/\\"/"/g;s/\\\\/\\/g' | head -1)
 
+# Working directory of the session, used to resolve relative .env paths
+HOOK_CWD=$(echo "$INPUT" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' 2>/dev/null | head -1)
+
 # If we couldn't extract command, allow (fail open for non-Bash tools)
 if [ -z "$COMMAND" ]; then
   exit 0
@@ -150,32 +153,91 @@ is_env_file() {
   return 0
 }
 
+# Exceptions: SAFETY_GUARDS_ENV_WRITE_ALLOW holds comma-separated glob patterns
+# (spaces around a pattern are ignored) for .env paths that may be written (a leading ~/ means $HOME). It is read from
+# the hook's own environment only; a prefix inside the command never reaches it.
+
+# Prints the absolute, normalised form of path $1 ($2 is the directory a relative
+# path starts from). Fails for a path it cannot know: shell expansions, wildcards,
+# a ~ other than a leading ~/, or a relative path with no directory.
+resolve_path() {
+  local p=$1 base=$2 part out=""
+  case $p in
+    *'$'* | *'`'* | *'*'* | *'?'* | *'['*) return 1 ;;
+    "~/"*) p=$HOME/${p#"~/"} ;;
+    *'~'*) return 1 ;;
+  esac
+  if [[ $p != /* ]]; then
+    [ -n "$base" ] || return 1
+    p=$base/$p
+  fi
+  local IFS=/
+  for part in $p; do
+    case $part in
+      "" | .) ;;
+      ..) out=${out%/*} ;;
+      *) out=$out/$part ;;
+    esac
+  done
+  printf '%s\n' "${out:-/}"
+}
+
+# Succeeds when path $1 (relative to directory $2) matches an allowed pattern.
+env_write_allowed() {
+  [ -n "${SAFETY_GUARDS_ENV_WRITE_ALLOW:-}" ] || return 1
+  local abs pat
+  abs=$(resolve_path "$1" "$2") || return 1
+  while IFS= read -r pat; do
+    pat=${pat#"${pat%%[![:space:]]*}"}
+    pat=${pat%"${pat##*[![:space:]]}"}
+    [ -n "$pat" ] || continue
+    [[ $pat == "~/"* ]] && pat=$HOME/${pat#"~/"}
+    # shellcheck disable=SC2053 # the pattern is meant to be a glob
+    [[ $abs == $pat ]] && return 0
+  done < <(printf '%s\n' "$SAFETY_GUARDS_ENV_WRITE_ALLOW" | tr ',' '\n')
+  return 1
+}
+
 block_env() {
-  echo "BLOCKED: writing $1 via shell. Ask the user to edit it, or use proper secrets management." >&2
+  echo "BLOCKED: writing $1 via shell. Ask the user to edit it, or use proper secrets management. SAFETY_GUARDS_ENV_WRITE_ALLOW in settings.json env can allow a path." >&2
   exit 2
 }
 
+# Blocks a write to $1 when it is a .env file that no allowed pattern covers.
+guard_env() {
+  is_env_file "$1" || return 0
+  env_write_allowed "$1" "$PART_CWD" || block_env "$1"
+}
+
+# Sets PART_CWD to the literal directory of a `cd <dir>` part ($1 = its words).
+track_cd() {
+  local dir
+  [ "${#WORDS[@]}" -eq 2 ] && [ "${WORDS[0]}" = cd ] || return 0
+  dir=$(resolve_path "${WORDS[1]}" "$PART_CWD") || return 0
+  PART_CWD=$dir
+}
+
+PART_CWD=$HOOK_CWD
 while IFS= read -r PART; do
   # Redirections anywhere in the part: > file, >> file, >file
   while read -r TARGET; do
-    if [ -n "$TARGET" ] && is_env_file "$TARGET"; then block_env "$TARGET"; fi
+    if [ -n "$TARGET" ]; then guard_env "$TARGET"; fi
   done < <(printf '%s\n' "$PART" | { grep -oE '>{1,2}[[:space:]]*[^[:space:]<>]+' || true; } | sed -E 's/^>{1,2}[[:space:]]*//')
 
   read_words "$PART"
+  track_cd
   [ "${#WORDS[@]}" -gt 0 ] || continue
   ARGS=()
   for W in "${WORDS[@]:1}"; do [[ $W == -* ]] || ARGS+=("$W"); done
   [ "${#ARGS[@]}" -gt 0 ] || continue
   case ${WORDS[0]##*/} in
     tee | truncate)
-      for W in "${ARGS[@]}"; do if is_env_file "$W"; then block_env "$W"; fi; done ;;
+      for W in "${ARGS[@]}"; do guard_env "$W"; done ;;
     cp | mv | install | ln)
-      if [ "${#ARGS[@]}" -gt 1 ] && is_env_file "${ARGS[${#ARGS[@]} - 1]}"; then
-        block_env "${ARGS[${#ARGS[@]} - 1]}"
-      fi ;;
+      if [ "${#ARGS[@]}" -gt 1 ]; then guard_env "${ARGS[${#ARGS[@]} - 1]}"; fi ;;
     sed | perl)
       if [[ " ${WORDS[*]:1} " =~ [[:space:]]-[[:alnum:]]*i ]]; then
-        for W in "${ARGS[@]}"; do if is_env_file "$W"; then block_env "$W"; fi; done
+        for W in "${ARGS[@]}"; do guard_env "$W"; done
       fi ;;
   esac
 done <<<"$CMD_PARTS"
