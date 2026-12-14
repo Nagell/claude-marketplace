@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.12.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.11.0...base-v2.12.0) (2026-12-14)
+
+
+### Features
+
+* **setup-zsh:** offer Dimmed Graphite and Python Rich Syntax for Orca ([74eb11d](https://github.com/Nagell/claude-marketplace/commit/74eb11d7a17ead02c08d5092669b59fefedd230b))
+
 ## [2.11.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.10.0...base-v2.11.0) (2026-12-14)
 
 
