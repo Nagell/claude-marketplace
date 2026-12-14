@@ -106,6 +106,7 @@ read_words() {
 # ============================================
 
 is_danger_path() {
+  # shellcheck disable=SC2088,SC2016 # matches the literal text of the command, unexpanded
   case $1 in
     "~" | "~/"* | '$HOME' | '$HOME/'* | '${HOME}' | '${HOME}/'*) return 0 ;;
     /home/* | /Users/* | /root | /root/*) return 0 ;;
@@ -162,6 +163,7 @@ is_env_file() {
 # a ~ other than a leading ~/, or a relative path with no directory.
 resolve_path() {
   local p=$1 base=$2 part out=""
+  # shellcheck disable=SC2088 # matches a literal ~/ prefix to expand it by hand
   case $p in
     *'$'* | *'`'* | *'*'* | *'?'* | *'['*) return 1 ;;
     "~/"*) p=$HOME/${p#"~/"} ;;
@@ -191,6 +193,7 @@ env_write_allowed() {
     pat=${pat#"${pat%%[![:space:]]*}"}
     pat=${pat%"${pat##*[![:space:]]}"}
     [ -n "$pat" ] || continue
+    # shellcheck disable=SC2088 # matches a literal ~/ prefix to expand it by hand
     [[ $pat == "~/"* ]] && pat=$HOME/${pat#"~/"}
     # shellcheck disable=SC2053 # the pattern is meant to be a glob
     [[ $abs == $pat ]] && return 0
@@ -255,6 +258,7 @@ done <<<"$CMD_PARTS"
 TOP_TEXT=$(printf '%s\n' "$HEREDOC_FREE" |
   tr '\n' '\036' | sed "s/\"[^\"]*\"//g; s/'[^']*'//g" | tr '\036' '\n' |
   sed -E 's/(&&|\|\||[;|&()`])/\n/g')
+# shellcheck disable=SC2016 # a regex for literal $( and backticks, not an expansion
 NESTED_RE='\$\([^)]*|`[^`]*`|(^|[[:space:]])(-[[:alnum:]]*c|--exec|-x|eval)[[:space:]]+("[^"]*"|'\''[^'\'']*'\'')'
 NESTED_TEXT=$(drop_heredocs keep | tr '\n' '\036' | { grep -oE "$NESTED_RE" || true; } |
   tr '\036"'\''`()' '\n' | sed -E 's/(&&|\|\||[;|&])/\n/g')
@@ -315,6 +319,7 @@ if [ -n "$PUSH_FOUND" ]; then
     # After the user's explicit yes for this push, the agent creates the token in the
     # repo root itself, in its own Bash call, then pushes in a second call. (The hook
     # runs before the command, so `touch ... && git push` in one call is denied.)
+    # shellcheck disable=SC2016 # the backticks are Markdown for the agent, not a substitution
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Git push requires explicit user confirmation. Ask the user NOW and wait for their reply. Only after their explicit yes for this push, create the token in the repo root in its own Bash call: `touch %s`, then rerun the original git push command in a second call."}}' "$TOKEN_FILE"
     exit 0
   fi
