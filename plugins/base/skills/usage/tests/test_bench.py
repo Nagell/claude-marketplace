@@ -100,7 +100,7 @@ class CaseCopy(TempHome):
         os.makedirs(os.path.join(self.case, "snap"))
         with open(os.path.join(self.case, "snap", "a.sh"), "w") as fh:
             fh.write("echo hi\n")
-        self.sid = sorted(bench.setups(self.case))[0]
+        self.sid = min(bench.setups(self.case))
 
     def results(self, runs):
         h = bench.case_hashes(self.case)

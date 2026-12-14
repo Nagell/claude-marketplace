@@ -55,7 +55,7 @@ class Error(Exception):
 
 def run(args, cwd=None):
     try:
-        return subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+        return subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=False)
     except FileNotFoundError:
         return subprocess.CompletedProcess(args, 127, "", f"{args[0]}: not found")
 

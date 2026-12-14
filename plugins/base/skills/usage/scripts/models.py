@@ -80,7 +80,7 @@ def parse_pricing(md):
     models, footnotes = {}, []
     for line in section.splitlines():
         line = line.strip()
-        if line.startswith("*<sup>") or line.startswith("<sup>"):
+        if line.startswith(("*<sup>", "<sup>")):
             footnotes.append(re.sub(r"</?sup>|\*", "", line).strip())
             continue
         if not line.startswith("|") or ":----" in line:

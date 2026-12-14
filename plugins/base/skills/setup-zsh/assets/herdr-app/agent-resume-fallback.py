@@ -40,7 +40,7 @@ def data_dir():
 
 def hc(*args, timeout=HC_TIMEOUT):
     hc_bin = shutil.which("hc") or os.path.expanduser("~/.local/bin/hc")
-    r = subprocess.run([hc_bin, *args], capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run([hc_bin, *args], capture_output=True, text=True, timeout=timeout, check=False)
     if r.returncode != 0:
         raise RuntimeError(f"hc {args[0]}: {(r.stderr or r.stdout).strip()}")
     return r.stdout
@@ -54,7 +54,7 @@ def boot_id():
     except OSError:
         pass
     try:
-        out = subprocess.run(["sysctl", "-n", "kern.boottime"], capture_output=True, text=True, timeout=5).stdout
+        out = subprocess.run(["sysctl", "-n", "kern.boottime"], capture_output=True, text=True, timeout=5, check=False).stdout
         match = re.search(r"sec = (\d+)", out)
         if match:
             return "boottime:" + match.group(1)

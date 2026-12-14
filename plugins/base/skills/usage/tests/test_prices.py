@@ -78,8 +78,8 @@ class OverrideTests(TempHome):
 
     def test_nan_and_negative_prices_rejected(self):
         for bad in ("NaN", "-1"):
-            over = self.write_override('{"models": {"claude-opus-5-5": {"input": %s, "output": 1, "cache_write_5m": 1, '
-                                       '"cache_write_1h": 1, "cache_read": 1}}}' % bad)
+            over = self.write_override(f'{{"models": {{"claude-opus-5-5": {{"input": {bad}, "output": 1, '
+                                       f'"cache_write_5m": 1, "cache_write_1h": 1, "cache_read": 1}}}}}}')
             self.assertIn("override_error", prices.PriceTable(prices.SEED_PATH, over).versions(), bad)
 
     def test_fast_mode_doubles(self):

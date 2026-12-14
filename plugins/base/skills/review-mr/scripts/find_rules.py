@@ -56,7 +56,7 @@ def repo_name_from_url(url: str) -> str:
 def repo_name_from_git(repo_dir: str) -> str:
     proc = subprocess.run(
         ["git", "-C", repo_dir, "remote", "get-url", "origin"],
-        capture_output=True, text=True,
+        capture_output=True, text=True, check=False,
     )
     if proc.returncode != 0 or not proc.stdout.strip():
         sys.exit(

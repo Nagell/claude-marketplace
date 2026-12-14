@@ -62,7 +62,7 @@ SKIP_PARTS = {"node_modules", ".nuxt", ".output", ".next", "dist"}
 def list_files(repo: Path, ref: str | None) -> list[str]:
     cmd = ["git", "-C", str(repo), "ls-tree", "-r", "-z", "--name-only", "--full-tree", ref] \
         if ref else ["git", "-C", str(repo), "ls-files", "-z"]
-    out = subprocess.run(cmd, capture_output=True)
+    out = subprocess.run(cmd, capture_output=True, check=False)
     if out.returncode != 0:
         err = out.stderr.decode("utf-8", "replace").strip()
         sys.exit(f"{' '.join(cmd[3:5])} failed: {err}")
@@ -72,7 +72,7 @@ def list_files(repo: Path, ref: str | None) -> list[str]:
 def read_file(repo: Path, ref: str | None, rel: str) -> str:
     if not ref:
         return (repo / rel).read_text(encoding="utf-8", errors="replace")
-    out = subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{rel}"], capture_output=True)
+    out = subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{rel}"], capture_output=True, check=False)
     if out.returncode != 0:
         sys.exit(f"git show {ref}:{rel} failed: {out.stderr.decode('utf-8', 'replace').strip()}")
     return out.stdout.decode("utf-8", "replace")

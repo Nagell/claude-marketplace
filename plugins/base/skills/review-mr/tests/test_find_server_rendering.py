@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import subprocess
 import sys
 from pathlib import Path
@@ -94,8 +96,8 @@ def test_ref_reads_the_committed_config(repo: Path) -> None:
     ("text", "expected"),
     [
         # a per-route or per-build setting does not decide the whole app
-        ("export default defineNuxtConfig({\n  routeRules: {\n    '/admin/**': {\n      ssr: false,\n"
-         "    },\n  },\n})\n", "unknown"),
+        (("export default defineNuxtConfig({\n  routeRules: {\n    '/admin/**': {\n      ssr: false,\n"
+          "    },\n  },\n})\n"), "unknown"),
         ("export default defineNuxtConfig({\n  $production: {\n    ssr: false,\n  },\n})\n", "unknown"),
         ("export default defineNuxtConfig({\n  routeRules: { '/a': { ssr: true } },\n  ssr: false,\n})\n",
          False),

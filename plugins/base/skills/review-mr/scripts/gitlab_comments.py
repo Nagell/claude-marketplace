@@ -41,6 +41,7 @@ import json
 import re
 import subprocess
 import sys
+from pathlib import Path
 from urllib.parse import quote
 
 
@@ -58,7 +59,7 @@ def glab(path: str, repo_dir: str | None = None, method: str = "GET",
         cmd += ["-H", "Content-Type: application/json", "--input", "-"]
         stdin = json.dumps(body)
     proc = subprocess.run(
-        cmd, cwd=repo_dir, input=stdin, capture_output=True, text=True
+        cmd, cwd=repo_dir, input=stdin, capture_output=True, text=True, check=False
     )
     # bulk_publish and DELETE answer 204 with no body.
     if proc.returncode == 0 and not proc.stdout.strip():
@@ -174,7 +175,7 @@ def added_line_map(changes: list[dict]) -> dict[str, dict[int, str]]:
             if n is None:
                 continue
             # "\ No newline at end of file" belongs to the line before it.
-            if line.startswith("-") or line.startswith("\\"):
+            if line.startswith(("-", "\\")):
                 continue
             if line.startswith("+"):
                 added[n] = line[1:]
@@ -237,7 +238,7 @@ def cmd_post(a) -> None:
             f"{a.path}:{a.line} is not an added line in this MR. Run "
             "`added-lines` and pick one, or GitLab will drop the anchor."
         )
-    body = open(a.file, encoding="utf-8").read()
+    body = Path(a.file).read_text(encoding="utf-8")
     payload = {
         "body": body,
         "position": {
@@ -256,7 +257,7 @@ def cmd_post(a) -> None:
 
 
 def cmd_edit(a) -> None:
-    body = open(a.file, encoding="utf-8").read()
+    body = Path(a.file).read_text(encoding="utf-8")
     note = glab(
         f"{mr_base(a.project, a.iid)}/discussions/{a.discussion}/notes/{a.note}",
         a.repo_dir, "PUT", {"body": body},
@@ -385,7 +386,7 @@ def cmd_threads(a) -> None:
 
 
 def cmd_reply(a) -> None:
-    body = open(a.file, encoding="utf-8").read()
+    body = Path(a.file).read_text(encoding="utf-8")
     note = glab(
         f"{mr_base(a.project, a.iid)}/discussions/{a.discussion}/notes",
         a.repo_dir, "POST", {"body": body},
@@ -436,7 +437,7 @@ def cmd_note(a) -> None:
     It must not be resolvable, or it blocks a merge under "all threads must be
     resolved" and the approval next to it means nothing.
     """
-    body = open(a.file, encoding="utf-8").read()
+    body = Path(a.file).read_text(encoding="utf-8")
     note = glab(f"{mr_base(a.project, a.iid)}/notes", a.repo_dir, "POST",
                 {"body": body})
     if "id" not in note:
@@ -592,7 +593,7 @@ def cmd_draft(a) -> None:
     The ledger is what lets a failed or interrupted run delete its own drafts,
     which the next run would otherwise mistake for a review the user started.
     """
-    body = open(a.file, encoding="utf-8").read()
+    body = Path(a.file).read_text(encoding="utf-8")
     payload: dict = {"note": body}
     kind = "general"
     resolve_after_submit = False
@@ -667,7 +668,7 @@ def cmd_submit(a) -> None:
     payload = {"reviewer_state": a.state}
     summary = None
     if a.file:
-        summary = open(a.file, encoding="utf-8").read()
+        summary = Path(a.file).read_text(encoding="utf-8")
         payload["note"] = summary
     answer = glab(f"{mr_base(a.project, a.iid)}/draft_notes/bulk_publish",
                   a.repo_dir, "POST", payload)

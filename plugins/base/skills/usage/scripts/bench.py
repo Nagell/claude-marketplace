@@ -300,7 +300,7 @@ def plan(case_dir, sid=None, models=None, ext_rows=None, usage_effort=None, tabl
             if cur_any and cur_any.get("run"):
                 sid = s
                 break
-        sid = sid or (sorted(all_setups)[-1] if all_setups else None)
+        sid = sid or (max(all_setups) if all_setups else None)
     in_setup = [r for r in runs if r.get("setup_id") == sid and is_complete(r)]
     history = history_runs(case_dir, results)
     done = {r.get("model") for r in in_setup}
@@ -406,7 +406,7 @@ def claude_agent(prompt, model, effort, budget, name, cwd, case_dir):
     """One `claude -p` call. Returns cost and minutes from its transcript, the CLI's cost as a cross-check."""
     cmd = agent_cmd(prompt, model, effort, budget, name, case_dir)
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=AGENT_TIMEOUT_S)
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=AGENT_TIMEOUT_S, check=False)
         out = json.loads(proc.stdout)
     except subprocess.TimeoutExpired:
         out = {"is_error": True, "result": f"timed out after {AGENT_TIMEOUT_S} s"}
@@ -497,7 +497,7 @@ def is_repo_checkout(case_dir):
     if os.path.realpath(case_dir).startswith(os.path.realpath(os.path.join(scan.config_dir(), "plugins"))):
         return False
     return subprocess.run(["git", "-C", case_dir, "rev-parse", "--is-inside-work-tree"],
-                          capture_output=True, text=True).stdout.strip() == "true"
+                          capture_output=True, text=True, check=False).stdout.strip() == "true"
 
 
 def next_run_id(results):

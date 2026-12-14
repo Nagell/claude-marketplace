@@ -106,7 +106,7 @@ BASE_RESERVE = 0.25  # share of TOTAL kept back from head runs for base re-runs
 
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(repo), "-c", "core.quotePath=off", *args],
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+                          capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
 
 
 class Snapshot:
@@ -509,7 +509,7 @@ def network_cut() -> list[str]:
         return []
     try:
         ok = subprocess.run(["unshare", "-rn", "true"], capture_output=True,
-                            timeout=10).returncode == 0
+                            timeout=10, check=False).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         ok = False
     return ["unshare", "-rn"] if ok else []

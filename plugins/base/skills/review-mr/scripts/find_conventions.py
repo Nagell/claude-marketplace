@@ -48,7 +48,7 @@ class Tree:
             # --full-tree: paths from the repo root, as `git show ref:path` reads them
             out = subprocess.run(
                 ["git", "-C", str(root), "ls-tree", "-r", "-z", "--full-tree", ref],
-                capture_output=True, text=True,
+                capture_output=True, text=True, check=False,
             )
             if out.returncode != 0:
                 sys.exit(f"git ls-tree {ref} failed: {out.stderr.strip()}")
@@ -73,7 +73,7 @@ class Tree:
         if self.ref:
             out = subprocess.run(
                 ["git", "-C", str(self.root), "show", f"{self.ref}:{rel}"],
-                capture_output=True,
+                capture_output=True, check=False,
             )
             if out.returncode != 0:
                 sys.exit(f"git show {self.ref}:{rel} failed: "
@@ -235,7 +235,7 @@ def main() -> None:
     a = ap.parse_args()
     paths = list(a.paths)
     if a.paths_file:
-        fh = sys.stdin if a.paths_file == "-" else open(a.paths_file, encoding="utf-8")
+        fh = sys.stdin if a.paths_file == "-" else open(a.paths_file, encoding="utf-8")  # noqa: SIM115 -- stdin or a file, read once before exit
         paths += [line.strip() for line in fh if line.strip()]
     print(json.dumps(lookup(paths, Path(a.repo).resolve(), a.ref), indent=2))
 

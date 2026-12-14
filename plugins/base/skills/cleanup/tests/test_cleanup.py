@@ -47,7 +47,7 @@ def tearDownModule():
 
 
 def git(cwd, *args):
-    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
     if p.returncode != 0:
         raise AssertionError(f"git {' '.join(args)}: {p.stderr}")
     return p.stdout.strip()
@@ -572,7 +572,7 @@ class ScratchFolders(Base):
         path = self.session(self.project, "s-link")
         os.symlink(target, os.path.join(path, "scratchpad", "link"))
         age(path, 10)
-        ctx, _, data = self.scan()
+        _ctx, _, data = self.scan()
         item = self.items(data, "s")[path]
         self.assertEqual(item["cls"], "risky")
         c.remove(self.ctx(fetch=False), data, [], [item["id"]], apply=True)
@@ -619,7 +619,7 @@ class Output(Base):
     def run_cli(self, *args):
         env = dict(os.environ, XDG_STATE_HOME=self.state)
         return subprocess.run([sys.executable, SCRIPT, *args, "--repo", self.repo, "--scratch-root", self.scratch,
-                               "--sessions-dir", self.sessions], capture_output=True, text=True, env=env)
+                               "--sessions-dir", self.sessions], capture_output=True, text=True, env=env, check=False)
 
     def test_nothing_to_clean_prints_one_line(self):
         p = self.run_cli("scan")
@@ -631,7 +631,7 @@ class Output(Base):
         project = c.encode(self.repo)
         for n in range(45):
             self.session(project, f"s-{n:02d}", files=["scratchpad/f.txt"], days=10 + n)
-        _, lines, data = self.scan()
+        _, lines, _data = self.scan()
         rows = [line for line in lines if re.match(r"^  s\d+ ", line)]
         self.assertEqual(len(rows), c.TABLE_CAP)
         self.assertIn(sid("s-44")[:8], rows[0])  # oldest first

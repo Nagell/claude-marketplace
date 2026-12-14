@@ -396,7 +396,7 @@ def read_settings(path):
     except FileNotFoundError:
         return {}
     if not isinstance(data, dict):
-        raise ValueError("not a JSON object")
+        raise ValueError("not a JSON object")  # noqa: TRY004 -- callers catch ValueError for a bad settings file
     return data
 
 

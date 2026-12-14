@@ -3,6 +3,8 @@ import datetime as dt
 import io
 import json
 import os
+from pathlib import Path
+from typing import ClassVar
 from unittest import mock
 
 from helpers import FIXTURES, TempHome, asst, human, skill_load, usage
@@ -168,7 +170,7 @@ class Prices(TempHome):
 
 
 class External(TempHome):
-    URLS = {
+    URLS: ClassVar[dict] = {
         "https://artificialanalysis.ai/models": "aa_models_page.html",
         "https://artificialanalysis.ai/agents/coding-agents": "aa_coding_page.html",
         "https://www.tbench.ai/": "tbench_page.html",
@@ -197,7 +199,7 @@ class External(TempHome):
         return models.external(key, None, f, os.path.join(self.tmp, "raw"), "2026-11-25"), f
 
     def test_free_key(self):
-        out, f = self.ext("k")
+        out, _f = self.ext("k")
         self.assertEqual(out["path"], "free API")
         tiers = out["notes"][0]["pro_endpoints"]
         self.assertEqual([t["result"] for t in tiers], ["free tier", "free tier"])
@@ -436,10 +438,10 @@ class Rules(TempHome):
     def test_file_importing_another_is_left_alone(self):
         with open(self.user, "w") as fh:
             fh.write(f"@{self.repo}\n\n# Work\n\n- keep me\n")
-        before = open(self.user).read()
+        before = Path(self.user).read_text()
         out = self.apply(True)
         self.assertEqual(out["imports"], [self.user])
-        self.assertEqual(open(self.user).read(), before)
+        self.assertEqual(Path(self.user).read_text(), before)
         self.assertIn("Sonnet 5.5 high", self.section(self.repo))
 
     def test_import_by_home_path_is_recognised(self):

@@ -133,7 +133,7 @@ def changes(installed, source):
 
 
 def git(args, cwd=None):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
 
 
 def pull(folder, url):
@@ -170,7 +170,7 @@ def install(name, source, target):
 
 def check(target):
     try:
-        r = subprocess.run(["herdr-app", "check", target], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["herdr-app", "check", target], capture_output=True, text=True, timeout=60, check=False)
     except (OSError, subprocess.TimeoutExpired) as e:
         return f"herdr-app check didn't run: {e}"
     return None if r.returncode == 0 else (r.stdout + r.stderr).strip()
