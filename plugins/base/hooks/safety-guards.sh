@@ -153,8 +153,8 @@ is_env_file() {
   return 0
 }
 
-# Exceptions: SAFETY_GUARDS_ENV_WRITE_ALLOW holds colon-separated glob patterns
-# for .env paths that may be written (a leading ~/ means $HOME). It is read from
+# Exceptions: SAFETY_GUARDS_ENV_WRITE_ALLOW holds comma-separated glob patterns
+# (spaces around a pattern are ignored) for .env paths that may be written (a leading ~/ means $HOME). It is read from
 # the hook's own environment only; a prefix inside the command never reaches it.
 
 # Prints the absolute, normalised form of path $1 ($2 is the directory a relative
@@ -188,11 +188,13 @@ env_write_allowed() {
   local abs pat
   abs=$(resolve_path "$1" "$2") || return 1
   while IFS= read -r pat; do
+    pat=${pat#"${pat%%[![:space:]]*}"}
+    pat=${pat%"${pat##*[![:space:]]}"}
     [ -n "$pat" ] || continue
     [[ $pat == "~/"* ]] && pat=$HOME/${pat#"~/"}
     # shellcheck disable=SC2053 # the pattern is meant to be a glob
     [[ $abs == $pat ]] && return 0
-  done < <(printf '%s\n' "$SAFETY_GUARDS_ENV_WRITE_ALLOW" | tr ':' '\n')
+  done < <(printf '%s\n' "$SAFETY_GUARDS_ENV_WRITE_ALLOW" | tr ',' '\n')
   return 1
 }
 

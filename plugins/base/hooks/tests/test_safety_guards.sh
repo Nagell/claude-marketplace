@@ -88,7 +88,7 @@ check allow 'npm test > /dev/null && grep -r process.env src'
 check allow 'cp .env backup.txt'
 
 # .env exceptions from SAFETY_GUARDS_ENV_WRITE_ALLOW
-ALLOW='~/wt-*/.env:~/wt-*/.env.bak:/srv/qa/.env'
+ALLOW='~/wt-*/.env, ~/wt-*/.env.bak,/srv/qa/.env'
 CWD="$WORK/wt-a"
 check allow 'cp envs/awstest_7225.env .env'
 check allow 'cp .env .env.bak'
@@ -115,8 +115,12 @@ check block "cd $WORK/wt-x/.. && cp a .env"
 CWD=""
 check block 'cp x .env'
 check allow "cd $WORK/wt-x && cp a .env"
-ALLOW=""
+ALLOW='  ~/wt-*/.env ,  ~/wt-*/.env.bak , '
 CWD="$WORK/wt-a"
+check allow 'cp envs/awstest_7225.env .env'
+check allow 'cp .env .env.bak'
+check block 'cp x /srv/qa/.env'
+ALLOW=""
 check block 'cp envs/awstest_7225.env .env'
 check block 'SAFETY_GUARDS_ENV_WRITE_ALLOW=* cp x .env'
 check block "cd $WORK/wt-x && cp a .env"

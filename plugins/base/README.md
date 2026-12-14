@@ -309,10 +309,10 @@ Then `openspec init --scope global --tools claude` inside each project creates i
 - Force pushes (`-f`, `--force`, `+refspec`) without `--force-with-lease`
 - Every `git push` without a push token: after you approve that push, Claude creates `<repo root>/.claude-push-token` and the hook consumes it on the push
 
-To allow chosen `.env` paths, set `SAFETY_GUARDS_ENV_WRITE_ALLOW` in the `env` block of `~/.claude/settings.json`: colon-separated glob patterns, a leading `~/` means `$HOME`. The hook resolves each write target against the session's working directory (and a literal `cd <dir>` earlier in the command) before matching; a target with `$`, backticks, `*` or another `~` stays blocked. The variable is read from the hook's own environment, so a prefix inside the command has no effect.
+To allow chosen `.env` paths, set `SAFETY_GUARDS_ENV_WRITE_ALLOW` in the `env` block of `~/.claude/settings.json`: comma-separated glob patterns (spaces around a pattern are ignored), a leading `~/` means `$HOME`. The hook resolves each write target against the session's working directory (and a literal `cd <dir>` earlier in the command) before matching; a target with `$`, backticks, `*` or another `~` stays blocked. The variable is read from the hook's own environment, so a prefix inside the command has no effect.
 
 ```json
-{ "env": { "SAFETY_GUARDS_ENV_WRITE_ALLOW": "~/Development/wt-*/.env:~/Development/wt-*/.env.bak" } }
+{ "env": { "SAFETY_GUARDS_ENV_WRITE_ALLOW": "~/Development/wt-*/.env, ~/Development/wt-*/.env.bak" } }
 ```
 
 ### Warnings
