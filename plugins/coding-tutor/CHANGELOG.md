@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.2...coding-tutor-v0.4.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* mark Python scripts with a shebang as executable ([8badddb](https://github.com/Nagell/claude-marketplace/commit/8badddb6fa185b2759cd2b3ffc5e4daa2fad63ba))
+
 ## [0.4.2](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.1...coding-tutor-v0.4.2) (2026-11-21)
 
 
