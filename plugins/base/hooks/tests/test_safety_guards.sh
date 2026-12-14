@@ -11,13 +11,14 @@
 # covers /bin/bash 3.2.
 # Everything runs inside one temp folder with its own HOME and git repo; no real
 # command from the cases is ever executed.
+# shellcheck disable=SC2016,SC2088 # the cases are literal command text for the hook, never expanded here
 set -uo pipefail
 
 HOOK="$(cd "$(dirname "$0")/.." && pwd)/safety-guards.sh"
 WORK=$(mktemp -d)
 trap 'rm -r "$WORK"' EXIT
 git -C "$WORK" init -q repo
-cd "$WORK/repo"
+cd "$WORK/repo" || exit 1
 
 PASS=0 FAIL=0
 # ALLOW is the SAFETY_GUARDS_ENV_WRITE_ALLOW value and CWD the session's working
