@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.1](https://github.com/Nagell/claude-marketplace/compare/extras-v3.2.0...extras-v3.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* mark Python scripts with a shebang as executable ([8badddb](https://github.com/Nagell/claude-marketplace/commit/8badddb6fa185b2759cd2b3ffc5e4daa2fad63ba))
+* restore timezone.utc for Python 3.9 support ([588e1d0](https://github.com/Nagell/claude-marketplace/commit/588e1d093bea91cd7f17564b61004dfe797205cf))
+
 ## [3.2.0](https://github.com/Nagell/claude-marketplace/compare/extras-v3.1.0...extras-v3.2.0) (2026-11-23)
 
 
