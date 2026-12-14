@@ -603,7 +603,8 @@ class OwnLeftovers(Base):
     def test_scratch_root_follows_own(self):
         root = f"/tmp/claude-{os.getuid()}"
         pad = os.path.join(root, "-p", sid("own"), "scratchpad")  # not created: only the path is read
-        self.assertEqual(c.default_scratch_root(pad), root)
+        # realpath: on macOS /tmp is a symlink to /private/tmp, and the script resolves the scratchpad path
+        self.assertEqual(os.path.realpath(c.default_scratch_root(pad)), os.path.realpath(root))
 
     def test_scratch_root_outside_tmp_claude_is_ignored(self):
         pad = os.path.join(self.scratch, "-p", "sid", "scratchpad")
