@@ -47,7 +47,7 @@ def parse_ts(value):
         t = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
-    return t if t.tzinfo else t.replace(tzinfo=dt.UTC)
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
 
 
 def read_jsonl(path):
@@ -472,7 +472,7 @@ def find_sessions(projects_dir, since_epoch):
 
 def scan(days=30, projects_dir=PROJECTS_DIR, table=None, now=None):
     table = table or prices.PriceTable()
-    now = now or dt.datetime.now(dt.UTC)
+    now = now or dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(days=days)
     counters = Counters()
     seen = set()

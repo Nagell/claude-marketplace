@@ -127,7 +127,7 @@ def apply_run_json(run, agents, findings, skipped):
 
 def _parse_time(value, fmt):
     try:
-        return dt.datetime.strptime(value, fmt).replace(tzinfo=dt.UTC)
+        return dt.datetime.strptime(value, fmt).replace(tzinfo=dt.timezone.utc)
     except (TypeError, ValueError):
         return None
 

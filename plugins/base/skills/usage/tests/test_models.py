@@ -11,7 +11,7 @@ import models
 import prices
 import report
 
-NOW = dt.datetime(2026, 11, 21, tzinfo=dt.UTC)
+NOW = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)
 
 
 def fixture(name):

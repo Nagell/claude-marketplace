@@ -19,7 +19,7 @@ from helpers import (
 
 import scan
 
-NOW = dt.datetime(2026, 11, 21, tzinfo=dt.UTC)
+NOW = dt.datetime(2026, 11, 21, tzinfo=dt.timezone.utc)
 RM = "base:review-mr"
 
 
