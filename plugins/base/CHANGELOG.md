@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.11.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.10.0...base-v2.11.0) (2026-12-14)
+
+
+### Features
+
+* **base:** allow listed .env paths in the shell write guard ([bca839d](https://github.com/Nagell/claude-marketplace/commit/bca839d427d02c85079b4b36ae7306a801b53a34))
+* **base:** allow listed .env paths in the shell write guard ([c403117](https://github.com/Nagell/claude-marketplace/commit/c403117559086a827082df6f2ba6a2afd326a4c1))
+* **base:** separate allowed .env patterns with commas ([bd14984](https://github.com/Nagell/claude-marketplace/commit/bd1498422b8b14275362fda18a8b9d6603f57095))
+
 ## [2.10.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.9.3...base-v2.10.0) (2026-12-12)
 
 
