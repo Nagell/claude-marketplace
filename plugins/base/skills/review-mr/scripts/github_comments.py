@@ -58,7 +58,7 @@ EVENTS = {
     "approved": "APPROVE",
 }
 SEVERITY = re.compile(r"\*\*(Critical|Blocker|High|Medium|Low)\b")
-SUGGESTION = re.compile(r"^\s*(`{3,}|~{3,})suggestion", re.M)
+SUGGESTION = re.compile(r"^\s*(`{3,}|~{3,})suggestion", re.MULTILINE)
 
 
 def gh(path: str, repo_dir: str | None = None, method: str = "GET",
@@ -73,7 +73,7 @@ def gh(path: str, repo_dir: str | None = None, method: str = "GET",
     if body is not None:
         cmd += ["-H", "Content-Type: application/json", "--input", "-"]
         stdin = json.dumps(body)
-    proc = subprocess.run(cmd, cwd=repo_dir, input=stdin, capture_output=True, text=True)
+    proc = subprocess.run(cmd, cwd=repo_dir, input=stdin, capture_output=True, text=True, check=False)
     if proc.returncode == 0 and not proc.stdout.strip():
         return {}
     try:
@@ -93,7 +93,7 @@ def graphql(query: str, repo_dir: str | None = None, **variables) -> dict:
     proc = subprocess.run(
         ["gh", "api", "graphql", "--input", "-"], cwd=repo_dir,
         input=json.dumps({"query": query, "variables": variables}),
-        capture_output=True, text=True,
+        capture_output=True, text=True, check=False,
     )
     try:
         out = json.loads(proc.stdout)
@@ -219,7 +219,7 @@ def added_line_map(changes: list[dict]) -> dict[str, dict[int, str]]:
                 n = int(m.group(1))
                 continue
             # "\ No newline at end of file" belongs to the line before it.
-            if n is None or line.startswith("-") or line.startswith("\\"):
+            if n is None or line.startswith(("-", "\\")):
                 continue
             if line.startswith("+"):
                 added[n] = line[1:]
@@ -246,7 +246,7 @@ def diff_rows(diff: str) -> dict[int, str]:
         if m:
             new = int(m.group(1))
             continue
-        if new is None or not line or line.startswith("\\") or line.startswith("-"):
+        if new is None or not line or line.startswith(("\\", "-")):
             continue
         rows[new] = "new" if line.startswith("+") else "context"
         new += 1
@@ -287,7 +287,7 @@ def outside_body(ref: str, body: str) -> str:
     """Wrap a finding on lines no hunk touched; a suggestion fence becomes code."""
     path = ref.rsplit(":", 1)[0]
     lang = path.rsplit(".", 1)[-1] if "." in path.rsplit("/", 1)[-1] else ""
-    body = re.sub(r"^(\s*)(`{3,}|~{3,})suggestion\S*", rf"\1\2{lang}", body, flags=re.M)
+    body = re.sub(r"^(\s*)(`{3,}|~{3,})suggestion\S*", rf"\1\2{lang}", body, flags=re.MULTILINE)
     return f"**Outside the diff - `{ref}`**\n\n{body}"
 
 

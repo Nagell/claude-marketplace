@@ -24,11 +24,11 @@ def get_repo_name():
     try:
         result = subprocess.run(
             ['git', 'rev-parse', '--show-toplevel'],
-            capture_output=True, text=True
+            capture_output=True, text=True, check=False
         )
         if result.returncode == 0:
             return result.stdout.strip().split('/')[-1]
-    except Exception:
+    except Exception:  # noqa: BLE001, S110 -- best effort: no git or no repo is not an error here
         pass
     return "unknown"
 
@@ -38,13 +38,13 @@ def check_uncommitted_changes():
     try:
         result = subprocess.run(
             ['git', 'status', '--porcelain'],
-            capture_output=True, text=True
+            capture_output=True, text=True, check=False
         )
         if result.returncode == 0 and result.stdout.strip():
             lines = result.stdout.strip().split('\n')
             print(f"WARNING: You have {len(lines)} uncommitted change(s). Commit and push before proceeding.")
             print(result.stdout)
-    except Exception:
+    except Exception:  # noqa: BLE001, S110 -- best effort: no git or no repo is not an error here
         pass
 
 
@@ -196,9 +196,9 @@ def main():
     try:
         filepath = create_tutorial(args.topic, args.concepts, args.output_dir)
         print(f"Created tutorial template: {filepath}")
-        print(f"Edit the file to add content and update the frontmatter")
+        print("Edit the file to add content and update the frontmatter")
         return 0
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- CLI entry point: report any failure as exit 1
         print(f"Error creating tutorial: {e}", file=sys.stderr)
         return 1
 

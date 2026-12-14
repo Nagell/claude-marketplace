@@ -55,7 +55,7 @@ class Error(Exception):
 
 def run(args, cwd=None):
     try:
-        return subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+        return subprocess.run(args, cwd=cwd, capture_output=True, text=True, check=False)
     except FileNotFoundError:
         return subprocess.CompletedProcess(args, 127, "", f"{args[0]}: not found")
 
@@ -1022,7 +1022,7 @@ def main(argv=None):
             if ctx.primary != data["primary"]:
                 raise Error(f"the last scan was for {data['primary']}, not {ctx.primary}")
             ctx.protected_paths.add(data["current"])
-            split = lambda s: [x.strip() for x in s.split(",") if x.strip()]  # noqa: E731
+            split = lambda s: [x.strip() for x in s.split(",") if x.strip()]
             if args.command == "log-remote":
                 lines = log_remote(ctx, data, split(args.ids))
             else:

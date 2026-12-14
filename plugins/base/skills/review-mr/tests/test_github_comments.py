@@ -15,7 +15,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import github_comments as g  # noqa: E402
+import github_comments as g
 
 HEAD = "h" * 40
 BASE = "b" * 40
@@ -134,9 +134,9 @@ def fake(monkeypatch):
 def args(tmp_path, **kw):
     body = tmp_path / "body.md"
     body.write_text(kw.pop("text", "🟠 **High** - it breaks\n\nbecause."), encoding="utf-8")
-    base = dict(project="o/r", iid="7", repo_dir=None, file=str(body), label="H1",
-                ledger=str(tmp_path / "drafts.json"), path=None, line=None, end_line=None,
-                outside=None, reply=None, resolve=False, reopen=False)
+    base = {"project": "o/r", "iid": "7", "repo_dir": None, "file": str(body), "label": "H1",
+                "ledger": str(tmp_path / "drafts.json"), "path": None, "line": None, "end_line": None,
+                "outside": None, "reply": None, "resolve": False, "reopen": False}
     base.update(kw)
     return argparse.Namespace(**base)
 

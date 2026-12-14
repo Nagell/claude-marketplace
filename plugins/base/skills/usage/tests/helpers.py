@@ -10,7 +10,8 @@ SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(SKILL_DIR, "scripts"))
 FIXTURES = os.path.join(SKILL_DIR, "tests", "fixtures")
 
-import prices  # noqa: E402
+import prices
+
 
 def ts(sec):
     m, s = divmod(sec, 60)
@@ -69,8 +70,7 @@ def command(sec, name):
 def write_jsonl(path, entries, tail=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        for e in entries:
-            fh.write(json.dumps(e) + "\n")
+        fh.writelines(json.dumps(e) + "\n" for e in entries)
         if tail:
             fh.write(tail)
 

@@ -45,6 +45,7 @@
     </li>
     <li><a href="#plugins">Plugins</a></li>
     <li><a href="#skill-dependencies">Skill Dependencies</a></li>
+    <li><a href="#tests">Tests</a></li>
     <li>
       <a href="#versioning--releases">Versioning &amp; Releases</a>
       <ul>
@@ -131,6 +132,22 @@ dependencies:
   - humanizer
 ---
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- TESTS -->
+
+## Tests
+
+You need [uv](https://docs.astral.sh/uv/). Then, from the repo root:
+
+```bash
+bash scripts/test.sh
+```
+
+It runs every skill's pytest suite, the bash hook tests, shellcheck and ruff, keeps going when a step fails and lists the failed steps at the end. A new `tests/test_*.py` or `tests/test_*.sh` is picked up without touching the script. The tool versions are pinned in `pyproject.toml` and `uv.lock`.
+
+CI runs the same script on Ubuntu and macOS for every pull request and every push to `main`, so a green run locally should be a green run there (macOS runs it with its old `/bin/bash` 3.2, which is the one that bites).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

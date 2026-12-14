@@ -12,7 +12,6 @@ Usage:
 import argparse
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -136,7 +135,7 @@ def format_human_readable(tutorials):
             output.append(f"   Description: {tutorial['description']}")
         score = tutorial['understanding_score']
         if score is None:
-            output.append(f"   Understanding: not quizzed yet")
+            output.append("   Understanding: not quizzed yet")
         else:
             output.append(f"   Understanding: {score}/10")
         if tutorial.get('last_quizzed'):
@@ -184,7 +183,7 @@ def main():
             print(format_human_readable(tutorials))
 
         return 0
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- CLI entry point: report any failure as exit 1
         print(f"Error indexing tutorials: {e}", file=sys.stderr)
         return 1
 

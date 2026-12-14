@@ -8,7 +8,7 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-import find_rules  # noqa: E402
+import find_rules
 
 
 def write(folder: Path, name: str, text: str) -> Path:
@@ -129,7 +129,7 @@ def test_worktree_uses_remote_name_not_directory(tmp_path):
 def test_no_origin_fails_with_a_clear_message(tmp_path):
     git("init", "-q", cwd=tmp_path)
     proc = subprocess.run([sys.executable, str(SCRIPTS / "find_rules.py")],
-                          cwd=tmp_path, capture_output=True, text=True)
+                          cwd=tmp_path, capture_output=True, text=True, check=False)
     assert proc.returncode != 0
     assert "no origin remote" in proc.stderr
 

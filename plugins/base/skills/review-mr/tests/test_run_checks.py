@@ -10,7 +10,7 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-import run_checks as rc  # noqa: E402
+import run_checks as rc
 
 
 def git(root: Path, *args: str) -> str:

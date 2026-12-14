@@ -108,8 +108,7 @@ class FallbackTest(unittest.TestCase):
             os.makedirs(data)
             with open(os.path.join(data, "log.jsonl"), "w") as f:
                 f.write("{not json\n")
-                for event in events("2026-11-12T23:55:19"):
-                    f.write(json.dumps(event) + "\n")
+                f.writelines(json.dumps(event) + "\n" for event in events("2026-11-12T23:55:19"))
             calls = []
 
             def hc(*args, timeout):

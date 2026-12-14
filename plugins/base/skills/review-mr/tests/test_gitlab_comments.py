@@ -13,7 +13,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import gitlab_comments as gl  # noqa: E402
+import gitlab_comments as gl
 
 MR = "projects/9/merge_requests/3"
 DIFF = "@@ -10,3 +10,5 @@ def f():\n ctx10\n+add11\n+add12\n ctx13\n-old\n+add14\n"
@@ -80,10 +80,10 @@ def fake(monkeypatch):
 def args(tmp_path, **kw):
     body = tmp_path / "body.md"
     body.write_text(kw.pop("text", "🟠 **High** - it breaks"), encoding="utf-8")
-    base = dict(project="9", iid="3", repo_dir=None, file=str(body), label="H1",
-                ledger=str(tmp_path / "drafts.json"), path=None, line=None, end_line=None,
-                outside=None, reply=None, resolve=False, reopen=False, state="reviewed",
-                discussion=None, note=None)
+    base = {"project": "9", "iid": "3", "repo_dir": None, "file": str(body), "label": "H1",
+                "ledger": str(tmp_path / "drafts.json"), "path": None, "line": None, "end_line": None,
+                "outside": None, "reply": None, "resolve": False, "reopen": False, "state": "reviewed",
+                "discussion": None, "note": None}
     base.update(kw)
     return argparse.Namespace(**base)
 

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import subprocess
 import sys
 from pathlib import Path
@@ -7,7 +9,7 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-import find_server_rendering  # noqa: E402
+import find_server_rendering
 
 
 def git(repo: Path, *args: str) -> str:
@@ -94,8 +96,8 @@ def test_ref_reads_the_committed_config(repo: Path) -> None:
     ("text", "expected"),
     [
         # a per-route or per-build setting does not decide the whole app
-        ("export default defineNuxtConfig({\n  routeRules: {\n    '/admin/**': {\n      ssr: false,\n"
-         "    },\n  },\n})\n", "unknown"),
+        (("export default defineNuxtConfig({\n  routeRules: {\n    '/admin/**': {\n      ssr: false,\n"
+          "    },\n  },\n})\n"), "unknown"),
         ("export default defineNuxtConfig({\n  $production: {\n    ssr: false,\n  },\n})\n", "unknown"),
         ("export default defineNuxtConfig({\n  routeRules: { '/a': { ssr: true } },\n  ssr: false,\n})\n",
          False),

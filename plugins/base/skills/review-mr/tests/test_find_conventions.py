@@ -6,7 +6,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
-import find_conventions as fc  # noqa: E402
+import find_conventions as fc
 
 
 def write(root: Path, rel: str, text: str = "rule\n") -> None:

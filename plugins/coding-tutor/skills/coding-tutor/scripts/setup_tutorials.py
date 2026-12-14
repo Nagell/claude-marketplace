@@ -83,7 +83,7 @@ def setup_tutorials_repo(create_github=False):
         if create_github:
             result = subprocess.run(
                 ['gh', 'repo', 'create', 'coding-tutor-tutorials', '--private', '--source=.', '--push'],
-                cwd=repo_path, capture_output=True, text=True
+                cwd=repo_path, capture_output=True, text=True, check=False
             )
             if result.returncode == 0:
                 message += "\nCreated private GitHub repo and pushed"
@@ -92,7 +92,7 @@ def setup_tutorials_repo(create_github=False):
 
         return True, message
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- the caller reports any failure as a message
         return False, f"Error setting up tutorials repo: {e}"
 
 

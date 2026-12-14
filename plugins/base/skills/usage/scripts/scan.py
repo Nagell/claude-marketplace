@@ -15,7 +15,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
+import prices
+
 
 def config_dir():
     """Claude Code's config folder: CLAUDE_CONFIG_DIR when set, else ~/.claude."""

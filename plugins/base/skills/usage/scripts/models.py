@@ -23,9 +23,9 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
-import report as report_mod  # noqa: E402
-import scan  # noqa: E402
+import prices
+import report as report_mod
+import scan
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES_PATH = os.path.join(SKILL_DIR, "sources.json")
@@ -80,7 +80,7 @@ def parse_pricing(md):
     models, footnotes = {}, []
     for line in section.splitlines():
         line = line.strip()
-        if line.startswith("*<sup>") or line.startswith("<sup>"):
+        if line.startswith(("*<sup>", "<sup>")):
             footnotes.append(re.sub(r"</?sup>|\*", "", line).strip())
             continue
         if not line.startswith("|") or ":----" in line:
@@ -454,7 +454,7 @@ def rank(results, ext_rows=None, table=None):
 # ---------- rule list ----------
 
 SLICE_ROLES_EXCLUDED = ("refuters", "thread validation")
-MODELS_SECTION = re.compile(r"^## Models[ \t]*\n.*?(?=^## |\Z)", re.M | re.S)
+MODELS_SECTION = re.compile(r"^## Models[ \t]*\n.*?(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 DEFAULT_EFFORT = "medium"  # review-mr's step-0 effort when the user keeps the default; the table calls it "base"
 
 
@@ -467,7 +467,7 @@ def parse_lines(text):
         if not line.startswith("- "):
             continue
         task, colon, rest = line[2:].partition(":")
-        rest = re.sub(r"^\s*Claude\s+", "", rest, flags=re.I).strip()
+        rest = re.sub(r"^\s*Claude\s+", "", rest, flags=re.IGNORECASE).strip()
         if not colon or not task.strip() or not alias_effort(rest):
             dropped.append(line)
             continue
@@ -510,7 +510,7 @@ def replace_section(text, lines):
 
 def alias_effort(rest):
     """'Haiku 5.5 max (about 7 agents)' -> 'haiku, max'."""
-    m = re.match(r"\s*(Opus|Sonnet|Haiku|Fable|Mythos)\s+[0-9.]+\s+(low|medium|high|xhigh|max)\b", rest, re.I)
+    m = re.match(r"\s*(Opus|Sonnet|Haiku|Fable|Mythos)\s+[0-9.]+\s+(low|medium|high|xhigh|max)\b", rest, re.IGNORECASE)
     return f"{m.group(1).lower()}, {m.group(2).lower()}" if m else None
 
 
@@ -557,7 +557,7 @@ def read_text(path):
         return fh.read()
 
 
-IMPORT = re.compile(r"(?:^|\s)@(\S+)", re.M)
+IMPORT = re.compile(r"(?:^|\s)@(\S+)", re.MULTILINE)
 
 
 def imported_paths(path, text):

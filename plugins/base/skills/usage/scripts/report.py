@@ -18,8 +18,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prices  # noqa: E402
-import scan  # noqa: E402
+import prices
+import scan
 
 SETTINGS_PATH = os.path.join(scan.config_dir(), "settings.json")
 DEFAULT_RETENTION = 30
@@ -396,7 +396,7 @@ def read_settings(path):
     except FileNotFoundError:
         return {}
     if not isinstance(data, dict):
-        raise ValueError("not a JSON object")
+        raise ValueError("not a JSON object")  # noqa: TRY004 -- callers catch ValueError for a bad settings file
     return data
 
 

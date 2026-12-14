@@ -38,7 +38,7 @@ MAX_FRAME_MS = 2000
 POLL_MS = 500
 MAX_CONSECUTIVE_FAILURES = 20
 # Fixed, so a hand-started run and the plugin's own hook collide instead of both painting.
-RUNTIME_DIR = "/tmp/herdr-spin-%d" % os.getuid()
+RUNTIME_DIR = f"/tmp/herdr-spin-{os.getuid()}"
 LOCK_PATH = os.path.join(RUNTIME_DIR, "spin.lock")
 STOP_PATH = os.path.join(RUNTIME_DIR, "stop")
 
@@ -61,7 +61,7 @@ def request(sock_path: str, method: str, params: dict) -> dict | None:
                 io.write(payload.encode())
                 io.flush()
                 line = io.readline()
-    except (OSError, socket.timeout):
+    except (TimeoutError, OSError):
         return None
     if not line:
         return None
@@ -137,7 +137,8 @@ def acquire_lock():
     fight the first over the same tokens and the frames would flicker.
     """
     os.makedirs(RUNTIME_DIR, exist_ok=True)
-    handle = open(LOCK_PATH, "r+" if os.path.exists(LOCK_PATH) else "w+")
+    # The lock lives as long as the process, so the handle is never closed on success.
+    handle = open(LOCK_PATH, "r+" if os.path.exists(LOCK_PATH) else "w+")  # noqa: SIM115
     try:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
@@ -145,7 +146,7 @@ def acquire_lock():
         return None
     handle.seek(0)
     handle.truncate()
-    handle.write("%d\n" % os.getpid())
+    handle.write(f"{os.getpid()}\n")
     handle.flush()
     return handle
 
@@ -153,7 +154,7 @@ def acquire_lock():
 def lock_held() -> bool:
     """Whether an animator currently owns the lock."""
     try:
-        handle = open(LOCK_PATH)
+        handle = open(LOCK_PATH)  # noqa: SIM115 -- closed by the with below; split out to catch only its OSError
     except OSError:
         return False
     with handle:
