@@ -104,7 +104,7 @@ def package_skill(skill_path, output_dir=None):
         print(f"\n✅ Successfully packaged skill to: {skill_filename}")
         return skill_filename
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- report any packaging failure and return None
         print(f"❌ Error creating .skill file: {e}")
         return None
 

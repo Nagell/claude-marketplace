@@ -11,6 +11,7 @@ Usage:
 
 No dependencies beyond the Python stdlib are required.
 """
+from __future__ import annotations
 
 import argparse
 import base64
@@ -290,7 +291,7 @@ def _kill_port(port: int) -> None:
     try:
         result = subprocess.run(
             ["lsof", "-ti", f":{port}"],
-            capture_output=True, text=True, timeout=5,
+            capture_output=True, text=True, timeout=5, check=False,
         )
         for pid_str in result.stdout.strip().split("\n"):
             if pid_str.strip():

@@ -183,7 +183,7 @@ def main():
             print(format_human_readable(tutorials))
 
         return 0
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 -- CLI entry point: report any failure as exit 1
         print(f"Error indexing tutorials: {e}", file=sys.stderr)
         return 1
 

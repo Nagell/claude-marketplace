@@ -5,7 +5,9 @@ description: Create new skills, modify and improve existing skills, and measure 
 
 > **Modified from the original.** Changed from Anthropic's `skill-creator`
 > (anthropics/skills, Apache-2.0): added the "Claude Code invocation flags"
-> subsection below. Original terms in `LICENSE.txt`.
+> subsection below, and fixed the repo's ruff findings in `scripts/` and
+> `eval-viewer/` (Python 3.9 support, explicit `check=False`); re-apply both after
+> an upstream refresh. Original terms in `LICENSE.txt`.
 
 # Skill Creator
 
