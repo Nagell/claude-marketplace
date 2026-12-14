@@ -1,0 +1,25 @@
+# Tool-only project: pins the test and lint tools for scripts/test.sh and CI.
+[project]
+name = "claude-marketplace-tools"
+version = "0"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+    "shellcheck-py==0.11.0.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+# The skills support the macOS system python3, 3.9; the tool env itself needs 3.10+ for pytest 9.
+target-version = "py39"
+extend-exclude = ["**/references/**", "**/fixtures/**"]
+
+[tool.ruff.lint.isort]
+# Test helpers put the skill's scripts on sys.path, so they must be imported first.
+sections = { test-helpers = ["helpers"] }
+section-order = ["future", "standard-library", "test-helpers", "third-party", "first-party", "local-folder"]
