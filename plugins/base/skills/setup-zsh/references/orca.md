@@ -46,9 +46,9 @@ and check that `~/.local/state/orca-resume/` holds a file for the pane; quit nvi
 it is gone. A full test is a restart: open nvim, put the workspace to Sleep, quit Orca, run
 `wsl --shutdown` on WSL, open Orca again and wake the workspace.
 
-## Theme: Dimmed Graphite and Python Rich Syntax
+## Theme: Dimmed Graphite, Python Rich Syntax and TOML Rich Syntax
 
-Two Orca plugins by the author of this skill, both content only (Orca loads them without an
+Three Orca plugins by the author of this skill, both content only (Orca loads them without an
 approval prompt):
 
 - [Dimmed Graphite](https://github.com/Nagell/dimmed-graphite): a neutral, soft-contrast dark
@@ -58,6 +58,10 @@ approval prompt):
   grammar for `.py`, `.pyi` and `.pyw`, so functions, calls, parameters, attributes, `self` and
   built-ins get their own colors. Orca's built-in Python colors only know keywords, strings,
   numbers and comments.
+- [TOML Rich Syntax](https://github.com/Nagell/toml-rich-syntax): the Even Better TOML grammar
+  for `.toml`, `Cargo.lock`, `uv.lock` and `Pipfile`, so whole keys are colored, also with hyphens
+  and dots (`requires-python`, `tool.ruff`). Orca's built-in TOML colors only the part after the
+  last hyphen.
 
 ### Install
 
@@ -73,7 +77,7 @@ if grep -qi microsoft /proc/version; then
 else
   ORCA=orca
 fi
-"$ORCA" plugin list 2>/dev/null | grep -E 'dimmed-graphite|python-rich-syntax'
+"$ORCA" plugin list 2>/dev/null | grep -E 'dimmed-graphite|python-rich-syntax|toml-rich-syntax'
 ```
 
 Install whichever is missing:
@@ -81,6 +85,7 @@ Install whichever is missing:
 ```bash
 "$ORCA" plugin install https://github.com/Nagell/dimmed-graphite.git
 "$ORCA" plugin install https://github.com/Nagell/python-rich-syntax.git
+"$ORCA" plugin install https://github.com/Nagell/toml-rich-syntax.git
 ```
 
 ### Select it
@@ -96,5 +101,5 @@ Orca's CLI can't change appearance settings, so tell the user to open Settings â
 ## Uninstall
 
 Remove the `setup-zsh orca` block from `~/.zshrc` and delete `~/.local/state/orca-resume/`. Keep
-the `setup-zsh resume` block if the herdr TUI or Herdr app still uses it. Remove the two plugins
+the `setup-zsh resume` block if the herdr TUI or Herdr app still uses it. Remove the three plugins
 under Settings â†’ Plugins.
