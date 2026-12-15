@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.12.1...base-v2.13.0) (2026-12-15)
+
+
+### Features
+
+* **setup-zsh:** offer TOML Rich Syntax for Orca ([16cacf7](https://github.com/Nagell/claude-marketplace/commit/16cacf7ab344b945bc2d8d99cb0e909893c2d5e0))
+* **setup-zsh:** offer TOML Rich Syntax for Orca ([90e5249](https://github.com/Nagell/claude-marketplace/commit/90e5249c4d9321ccdae011f25dc0bca3d5350e90))
+
 ## [2.12.1](https://github.com/Nagell/claude-marketplace/compare/base-v2.12.0...base-v2.12.1) (2026-12-14)
 
 
