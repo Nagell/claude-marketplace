@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.1](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.0...base-v2.13.1) (2026-12-17)
+
+
+### Documentation
+
+* **base:** main session communicates and delegates ([75b51b8](https://github.com/Nagell/claude-marketplace/commit/75b51b87a3e700b8e97f9171d69f0db7f9d50c2f))
+* **base:** main session communicates and delegates ([57b9536](https://github.com/Nagell/claude-marketplace/commit/57b95366b7eb6010c29dd5423efdeb8dc959d529))
+
 ## [2.13.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.12.1...base-v2.13.0) (2026-12-15)
 
 
