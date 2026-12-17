@@ -81,6 +81,9 @@ The author's personal rule; other users can drop this section.
 
 ## Sub-agents
 
+- The main session talks to me, thinks, plans and decides. Most other work goes to sub-agents: coding, fixes, tests, reviews, browser checks, research. Pick a strong or light model per task (see Models).
+- Do it yourself only when a brief would take longer than the work: one lookup, a few-line edit, a commit.
+- While agents run, stay free to answer me. Split independent work across parallel agents.
 - Tell every agent it isn't working alone and name its siblings. Hold them to:
   - Commit by pathspec only, `git commit -m "…" -- path`, after `git diff -- path` shows every hunk is theirs (it commits the file's whole working tree).
   - Never `git add -A`, `git add .`, `--amend`, `rebase`, `reset`, or `checkout` of a file.
