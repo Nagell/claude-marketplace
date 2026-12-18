@@ -372,7 +372,7 @@ The included [CLAUDE.md](CLAUDE.md) sets opinionated defaults: plain language (w
 - Git
 - Node.js (for the npx-run formatters)
 - `jq`, for the status line that `/base:plugin-setup` offers
-- Python 3 and an authenticated `glab` (GitLab) or `gh` (GitHub), for `/base:review-mr` and `/base:resolve-review`
+- Python 3.9 or newer and an authenticated `glab` (GitLab) or `gh` (GitHub), for `/base:review-mr` and `/base:resolve-review`
 - Python 3.9 or newer, for `/base:usage`
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
