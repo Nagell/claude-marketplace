@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.2](https://github.com/Nagell/claude-marketplace/compare/extras-v3.2.1...extras-v3.2.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **extras:** state the Python 3.9 floor in the README ([f4c45c2](https://github.com/Nagell/claude-marketplace/commit/f4c45c2e79a6872caf9aeea5411553fd266a7bed))
+* state the Python 3.9 floor in the plugin READMEs ([8784824](https://github.com/Nagell/claude-marketplace/commit/87848249772c07e93da837770f5dfe21d2a901a4))
+
 ## [3.2.1](https://github.com/Nagell/claude-marketplace/compare/extras-v3.2.0...extras-v3.2.1) (2026-12-14)
 
 
