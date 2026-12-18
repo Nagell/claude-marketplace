@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.2](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.1...base-v2.13.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **base:** state the Python 3.9 floor in the README ([35b3013](https://github.com/Nagell/claude-marketplace/commit/35b30136de56043986eae61b311a560033621d0f))
+* state the Python 3.9 floor in the plugin READMEs ([8784824](https://github.com/Nagell/claude-marketplace/commit/87848249772c07e93da837770f5dfe21d2a901a4))
+
 ## [2.13.1](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.0...base-v2.13.1) (2026-12-17)
 
 
