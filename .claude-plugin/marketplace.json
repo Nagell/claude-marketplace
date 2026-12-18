@@ -35,7 +35,7 @@
       "name": "coding-tutor",
       "source": "./plugins/coding-tutor",
       "description": "Personalized coding tutorials that use your real codebase for examples, with spaced-repetition quizzes and a commit-triggered learning nudge.",
-      "version": "0.4.3",
+      "version": "0.4.4",
       "keywords": [
         "coding",
         "programming",
@@ -50,7 +50,7 @@
       "name": "extras",
       "source": "./plugins/extras",
       "description": "Optional developer tooling split out of base: skill authoring with evals, PR/MR descriptions kept current by a push hook (GitHub and GitLab), and isolated Playwright-managed browser sessions per agent.",
-      "version": "3.2.1",
+      "version": "3.2.2",
       "keywords": [
         "skills",
         "skill-creator",
