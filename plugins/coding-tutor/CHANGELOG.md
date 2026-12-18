@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.4](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.3...coding-tutor-v0.4.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **coding-tutor:** state the Python 3.9 floor in the README ([9d7dc32](https://github.com/Nagell/claude-marketplace/commit/9d7dc32a544c55078fb249ef74b987bfb2d8b905))
+* state the Python 3.9 floor in the plugin READMEs ([8784824](https://github.com/Nagell/claude-marketplace/commit/87848249772c07e93da837770f5dfe21d2a901a4))
+
 ## [0.4.3](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.2...coding-tutor-v0.4.3) (2026-12-14)
 
 
