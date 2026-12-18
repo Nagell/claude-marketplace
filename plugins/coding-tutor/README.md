@@ -34,6 +34,8 @@ A personal tutor that builds tutorials and drills from real code in your project
 
 The first `/teach-me` runs the onboarding: three short questions, and the answers become your learner profile at `~/coding-tutor-tutorials/learner_profile.md`.
 
+The tutor's scripts and the commit hook need Python 3.9 or newer.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- COMMANDS -->
