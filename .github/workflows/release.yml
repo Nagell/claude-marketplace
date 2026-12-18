@@ -11,10 +11,11 @@ on:
   # Run by hand from the Actions tab when a push didn't start it
   workflow_dispatch:
 
+# Writes go through the nagell-release-bot GitHub App token, not GITHUB_TOKEN:
+# PRs opened with GITHUB_TOKEN don't run the Test workflow without a manual
+# approval, and the app can bypass the main ruleset to push the sync commit.
 permissions:
-  contents: write       # Create branches and releases
-  pull-requests: write  # Create release PRs
-  issues: write         # Create labels
+  contents: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -23,11 +24,22 @@ jobs:
   release-please:
     name: Release Please
     runs-on: ubuntu-latest
-    # Skip when bot pushes config sync commits (prevents double workflow runs)
-    if: github.actor != 'github-actions[bot]'
+    # Skip when the bot pushes its own config sync commit (prevents double runs)
+    if: github.actor != 'nagell-release-bot[bot]'
+    # Secrets live in the `release` environment, which only `main` may use
+    environment: release
     steps:
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
       # Runs on every non-bot push (the job-level actor guard prevents the bot's
       # own sync commit from re-triggering). This must run after Release PR merges
@@ -43,8 +55,9 @@ jobs:
 
       - name: Commit config changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 370509528 is the user ID of nagell-release-bot[bot]
+          git config user.name "nagell-release-bot[bot]"
+          git config user.email "370509528+nagell-release-bot[bot]@users.noreply.github.com"
           git add .claude-plugin/marketplace.json release-please-config.json .release-please-manifest.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
@@ -59,4 +72,4 @@ jobs:
       - name: Create Release
         uses: googleapis/release-please-action@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
