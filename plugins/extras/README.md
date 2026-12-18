@@ -154,7 +154,7 @@ After each push Claude makes, the hook refreshes the open GitHub PR (via `gh`) o
 ## Requirements
 
 - Claude Code
-- Python 3 (for `skill-creator` eval scripts)
+- Python 3.9 or newer (for `skill-creator` eval scripts)
 - `jq`, `claude` and an authenticated `gh` or `glab` (for the PR/MR refresh hook)
 - Node.js and npm (for `browser`: the Playwright CLI is fetched through `npm exec`)
 - Google Chrome or Chromium and `curl` (for `browser --chrome` only)
