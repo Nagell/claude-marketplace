@@ -163,6 +163,10 @@ function generateReleaseConfig(marketplace) {
     'include-v-in-tag': true,
     'pull-request-title-pattern': 'chore(release): ${component} ${version}',
     'separate-pull-requests': true,
+    // Rebuild every open release PR on each push to main, not only when its
+    // release notes change. Without it, merging one release PR left the others
+    // on a stale base, conflicting in .release-please-manifest.json.
+    'always-update': true,
     'changelog-sections': [
       { type: 'feat', section: 'Features' },
       { type: 'fix', section: 'Bug Fixes' },

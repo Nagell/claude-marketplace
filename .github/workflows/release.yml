@@ -24,8 +24,14 @@ jobs:
   release-please:
     name: Release Please
     runs-on: ubuntu-latest
-    # Skip when the bot pushes its own config sync commit (prevents double runs)
-    if: github.actor != 'nagell-release-bot[bot]'
+    # Skip the bot's own config sync commit (prevents double runs). The actor
+    # alone isn't enough: the bot also auto-merges release PRs, and those
+    # merges must run this job to tag the release. The message must match the
+    # commit step below.
+    if: >-
+      github.event_name != 'push' ||
+      github.actor != 'nagell-release-bot[bot]' ||
+      !startsWith(github.event.head_commit.message, 'chore: sync marketplace and release config')
     # Secrets live in the `release` environment, which only `main` may use
     environment: release
     steps:
@@ -41,8 +47,8 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
-      # Runs on every non-bot push (the job-level actor guard prevents the bot's
-      # own sync commit from re-triggering). This must run after Release PR merges
+      # Runs on every push but the sync commit (see the job-level guard). This
+      # must run after Release PR merges
       # too: Release Please bumps each plugin.json but cannot reach the repo-root
       # marketplace.json, so syncMarketplace() propagates the new version there.
       - name: Setup Node.js
@@ -73,3 +79,16 @@ jobs:
         uses: googleapis/release-please-action@v4
         with:
           token: ${{ steps.app-token.outputs.token }}
+
+      # Each release PR merges itself once the required Test checks pass. A
+      # merge pushes to main, which rebuilds the other release PRs
+      # (always-update in release-please-config.json), and they follow.
+      - name: Auto-merge release PRs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh pr list --author 'app/nagell-release-bot' --label 'autorelease: pending' \
+            --state open --json number --jq '.[].number' |
+            while read -r pr; do
+              gh pr merge "$pr" --auto --merge
+            done
