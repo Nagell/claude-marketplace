@@ -269,7 +269,7 @@ Two steps the [OpenSpec](https://github.com/Fission-AI/OpenSpec) workflow doesn'
 
 ### Requires OpenSpec
 
-These two skills build on OpenSpec and are useless without it. They need the `openspec` CLI **2.1 or newer** (written against 2.1.1) and OpenSpec's own skills, with `verify` added to the default profile:
+These two skills build on OpenSpec and do nothing without it. They need the `openspec` CLI **2.1 or newer** (written against 2.1.1) and OpenSpec's own skills, with `verify` added to the default profile:
 
 ```bash
 npm install -g @fission-ai/openspec@latest   # or: curl -fsSL https://openspec.dev/cli/install.sh | sh
