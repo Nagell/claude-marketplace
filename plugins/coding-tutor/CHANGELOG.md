@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.5](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.4...coding-tutor-v0.4.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **coding-tutor:** spell out bug fixes in the README ([ab9f0c8](https://github.com/Nagell/claude-marketplace/commit/ab9f0c822d25e2170cf9257df18db6d9f501d933))
+* README wording in all three plugins ([972ad70](https://github.com/Nagell/claude-marketplace/commit/972ad70dc8c6d4d0a1730be310fd513eab195c15))
+
 ## [0.4.4](https://github.com/Nagell/claude-marketplace/compare/coding-tutor-v0.4.3...coding-tutor-v0.4.4) (2026-12-18)
 
 
