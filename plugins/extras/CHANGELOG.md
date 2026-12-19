@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.3](https://github.com/Nagell/claude-marketplace/compare/extras-v3.2.2...extras-v3.2.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **extras:** say which push triggers the PR refresh hook ([941980c](https://github.com/Nagell/claude-marketplace/commit/941980cb426a1fdb776ee9739f6a62a2df6f853f))
+* README wording in all three plugins ([972ad70](https://github.com/Nagell/claude-marketplace/commit/972ad70dc8c6d4d0a1730be310fd513eab195c15))
+
 ## [3.2.2](https://github.com/Nagell/claude-marketplace/compare/extras-v3.2.1...extras-v3.2.2) (2026-12-18)
 
 
