@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.3](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.2...base-v2.13.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **base:** plain wording for the OpenSpec requirement ([9f4d6b6](https://github.com/Nagell/claude-marketplace/commit/9f4d6b696b5e364b882cecf34efc6f6466ad7bb4))
+* README wording in all three plugins ([972ad70](https://github.com/Nagell/claude-marketplace/commit/972ad70dc8c6d4d0a1730be310fd513eab195c15))
+
 ## [2.13.2](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.1...base-v2.13.2) (2026-12-18)
 
 
