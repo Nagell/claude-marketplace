@@ -87,8 +87,12 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          gh pr list --author 'app/nagell-release-bot' --label 'autorelease: pending' \
-            --state open --json number --jq '.[].number' |
+          # Filter in jq, not with --author: that flag goes through GitHub's
+          # search index, which lags, so a PR opened seconds ago was missed.
+          gh pr list --state open --json number,author,labels --jq '.[]
+            | select(.author.login == "app/nagell-release-bot")
+            | select(any(.labels[]; .name == "autorelease: pending"))
+            | .number' |
             while read -r pr; do
               gh pr merge "$pr" --auto --merge
             done
