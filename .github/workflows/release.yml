@@ -24,11 +24,13 @@ jobs:
   release-please:
     name: Release Please
     runs-on: ubuntu-latest
-    # Skip the bot's own config sync commit (prevents double runs). Matched on
-    # the message, not the actor: the bot also auto-merges release PRs, and
-    # those merges must run this job to tag the release.
+    # Skip the bot's own config sync commit (prevents double runs). The actor
+    # alone isn't enough: the bot also auto-merges release PRs, and those
+    # merges must run this job to tag the release. The message must match the
+    # commit step below.
     if: >-
       github.event_name != 'push' ||
+      github.actor != 'nagell-release-bot[bot]' ||
       !startsWith(github.event.head_commit.message, 'chore: sync marketplace and release config')
     # Secrets live in the `release` environment, which only `main` may use
     environment: release
