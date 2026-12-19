@@ -84,7 +84,7 @@ Per-domain bars for the commit hook. Without them, Claude falls back to general 
 
 - **Frontend (Vue / TS / Nuxt):** high bar. Offer only when the change
   introduces a new pattern, library or architectural idea. Skip routine
-  refactors, bugfixes, copy / locale tweaks, tests and dependency bumps.
+  refactors, bug fixes, copy / locale tweaks, tests and dependency bumps.
   Target: ~1 offer per 10 FE commits.
 - **Backend (Python / Django / DRF):** low bar. Offer after most commits
   that touch backend code. The stack is new, and frequent exposure is the goal.

@@ -138,7 +138,7 @@ The scripts hand the file to the Playwright CLI, so Claude fills a field by key 
 | ------------------------ | --------------------------- | ---------------------------------------------------------------- |
 | PostToolUse (`git push`) | `refresh-mr-description.sh` | Rewrites the marked block of the branch's open PR/MR description |
 
-After each push Claude makes, the hook refreshes the open GitHub PR (via `gh`) or GitLab MR (via `glab`) for the pushed branch. The platform comes from the remote URL; set `MR_DESC_FORGE=github` or `gitlab` to override it, e.g. for GitHub Enterprise.
+After each `git push` Claude runs, the hook refreshes the open GitHub PR (via `gh`) or GitLab MR (via `glab`) for the pushed branch. The platform comes from the remote URL; set `MR_DESC_FORGE=github` or `gitlab` to override it, e.g. for GitHub Enterprise.
 
 - Only the text between `<!-- mr-desc:start … -->` and `<!-- mr-desc:end -->` is rewritten. Descriptions without the markers are left alone.
 - A block edited by hand is skipped until you run the script with `run --force`.
