@@ -95,7 +95,7 @@ The marketplace ships core plugin, `base`, which carries safety guardrails, auto
    /plugin install base@dawidnitka
    ```
 
-2. Install all recommended plugins in one command
+2. Install all recommended plugins and tools in one command
 
    ```sh
    /base:plugin-setup
