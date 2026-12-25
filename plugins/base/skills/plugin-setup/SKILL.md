@@ -1,12 +1,12 @@
 ---
 name: plugin-setup
-description: Install all recommended plugins and marketplaces
+description: Install the recommended plugins and tools
 disable-model-invocation: true
 ---
 
 # Setup Plugins
 
-Install recommended Claude Code plugins and marketplaces with interactive selection.
+Install the recommended Claude Code plugins and tools with interactive selection.
 
 ## Instructions
 
@@ -26,19 +26,15 @@ Install recommended Claude Code plugins and marketplaces with interactive select
    - Inform the user the path was set (default: `C:\Program Files\Git\bin\bash.exe`) and ask them to confirm it matches their Git installation before continuing.
 
 3. **Step 1 — Ask install mode**: Use `AskUserQuestion` to ask the user:
-   - "Install all (Recommended)" — skip to installing everything from the plugin list below
+   - "Install all (Recommended)" — skip to installing everything from the install list below
    - "Let me choose" — proceed to Step 2
 
 4. **Step 2 — Interactive selection** (only if "Let me choose"):
-   - Do NOT use `AskUserQuestion` for this step. Instead, for each marketplace group (each `####` heading), print a numbered list of all plugins with their descriptions (the comment above each command).
-   - Then ask the user as a plain text message to reply with the numbers or names of plugins they want installed, or "all" / "none" for the group.
-   - Wait for the user's reply before moving to the next marketplace group.
+   - Do NOT use `AskUserQuestion` for this step. Instead, for each group (each `###` heading under Install List), print a numbered list of its entries with their descriptions (the comment above each command).
+   - Then ask the user as a plain text message to reply with the numbers or names of the entries they want installed, or "all" / "none" for the group.
+   - Wait for the user's reply before moving to the next group.
 
-   **Derive marketplaces**: Only add marketplaces that have at least one selected plugin.
-
-   **Install order**: Run marketplace commands first, then plugin commands.
-
-   After installation, tell the user to restart Claude Code to activate the plugins.
+   After installation, in either mode, tell the user to restart Claude Code to activate the plugins and skills.
 
 5. **Step 3 — Global CLAUDE.md instructions**: After installation, offer to load this plugin's `CLAUDE.md` as global instructions by importing it, not copying it, so every plugin update reaches the user without a merge.
    - **Config folder**: `$CLAUDE_CONFIG_DIR` when set, else `~/.claude`. The user's global file is `<config folder>/CLAUDE.md`; every "it" below means that file.
@@ -71,37 +67,29 @@ Install recommended Claude Code plugins and marketplaces with interactive select
      - If `statusLine` already exists, show the current value and ask before overwriting.
      - Tell the user to restart Claude Code to see the statusline.
 
-## Plugin List
-
-### Marketplaces
-
-```bash
-/plugin marketplace add claude-plugins-official
-/plugin marketplace add onmax/nuxt-skills
-```
+## Install List
 
 ### Plugins
 
-#### claude-plugins-official
+From the `dawidnitka` marketplace, which is already added when this skill runs.
 
 ```bash
-# Feature development workflow with exploration, architecture, and review agents
-/plugin install feature-dev@claude-plugins-official
-# Create hooks to prevent unwanted behaviors by analyzing patterns
-/plugin install hookify@claude-plugins-official
-# PR review agents for comments, tests, error handling, and code quality
-/plugin install pr-review-toolkit@claude-plugins-official
-# Complete software development workflow with composable skills
-/plugin install superpowers@claude-plugins-official
-# Iterative development loops with self-referential AI
-/plugin install ralph-loop@claude-plugins-official
+# PR/MR creation and descriptions, a Playwright browser, skill creation, token-saving setup
+/plugin install extras@dawidnitka
+# Personal coding tutorials with spaced repetition, based on your own code
+/plugin install coding-tutor@dawidnitka
 ```
 
-#### nuxt-skills
+After installing `extras`, mention `/extras:setup-token-savings`: it installs RTK and context-mode, which shrink command output before it reaches Claude. The user starts it after the restart.
+
+### Tools
 
 ```bash
-# Vue, Nuxt, and NuxtHub skills (vue, vueuse, nuxt, nuxt-modules, nuxt-content,
-# nuxt-ui, nuxt-seo, nuxt-studio, nuxt-better-auth, nuxthub, reka-ui, vite,
-# vitest, pnpm, tsdown, ts-library, motion, tresjs, and more) as one plugin
-/plugin install nuxt-skills@nuxt-skills
+# OpenSpec: the spec-driven planning workflow the base plugin's CLAUDE.md and openspec-* skills rely on
+npm install -g @fission-ai/openspec@latest
+# Impeccable: frontend design skill with review agents and a design hook
+npx impeccable install --providers=claude --scope=global
 ```
+
+- **OpenSpec**: our `openspec-*` skills need 2.1 or newer. When `openspec --version` already reports that, skip the install, so a working version isn't upgraded unasked. Then ask the user to run `openspec config profile` in their own terminal (it is an interactive picker) and select the core workflows plus `verify`. Once they confirm, ask which project to set up and run `openspec init --scope global --tools claude` inside it: that installs the skills for every project and creates that project's `openspec/` folder. Each further project needs the same command once.
+- **Impeccable**: third-party ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)). When it is already installed, run `npx impeccable update` instead.
