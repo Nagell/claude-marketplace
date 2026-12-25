@@ -91,5 +91,5 @@ npm install -g @fission-ai/openspec@latest
 npx impeccable install --providers=claude --scope=global
 ```
 
-- **OpenSpec**: skip the install when `openspec --version` reports 2.1 or newer. Then ask the user to run `openspec config profile` in their own terminal (it is an interactive picker) and select the core workflows plus `verify`. Once they confirm, ask which project to set up and run `openspec init --scope global --tools claude` inside it: that installs the skills for every project and creates that project's `openspec/` folder. Each further project needs the same command once.
+- **OpenSpec**: our `openspec-*` skills need 2.1 or newer. When `openspec --version` already reports that, skip the install, so a working version isn't upgraded unasked. Then ask the user to run `openspec config profile` in their own terminal (it is an interactive picker) and select the core workflows plus `verify`. Once they confirm, ask which project to set up and run `openspec init --scope global --tools claude` inside it: that installs the skills for every project and creates that project's `openspec/` folder. Each further project needs the same command once.
 - **Impeccable**: third-party ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)). When it is already installed, run `npx impeccable update` instead.
