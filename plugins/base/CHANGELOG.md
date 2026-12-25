@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.14.0](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.3...base-v2.14.0) (2026-12-25)
+
+
+### Features
+
+* **base:** install the tools we use in plugin-setup ([d84d2f8](https://github.com/Nagell/claude-marketplace/commit/d84d2f8baac20bd551e2e83110cf96a709f7f853))
+* **base:** install the tools we use in plugin-setup ([a497a95](https://github.com/Nagell/claude-marketplace/commit/a497a95c564db182cdab71184340c13ba8b8e296))
+
+
+### Documentation
+
+* **base:** say why plugin-setup skips the OpenSpec install ([d55fe07](https://github.com/Nagell/claude-marketplace/commit/d55fe07296df345852c2d4b1e1fc77696ce8d522))
+
 ## [2.13.3](https://github.com/Nagell/claude-marketplace/compare/base-v2.13.2...base-v2.13.3) (2026-12-19)
 
 
